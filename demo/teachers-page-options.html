@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>শিক্ষক-শিক্ষিকা পেজ — ডেমো (সংস্করণ ২)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand-900:#1c0b3a; --brand-800:#2a1257; --brand-700:#4a2390; --brand-600:#6b3fc0;
+    --brand-200:#dccdf3; --brand-100:#ece3fa; --brand-050:#f6f1fd; --gold-050:#fdf8ee; --gold-300:#f3d58a;
+    --ink-900:#1d1a24; --ink-700:#3f3a4a; --ink-500:#6b6577; --line:#e8e3f0; --bg:#f4f2f8;
+    --ease:cubic-bezier(.2,.7,.2,1); --r-xl:24px; --r-lg:18px; --r-md:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink-900);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit}
+
+  /* ---------- demo switcher ---------- */
+  .switch{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px}
+  .switch b{color:var(--ink-500);font-weight:600}
+  .switch .grp{display:flex;gap:6px;flex-wrap:wrap}
+  .switch button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease)}
+  .switch button:hover{border-color:var(--brand-200);background:var(--brand-050)}
+  .switch button[aria-pressed="true"]{background:var(--brand-700);color:#fff;border-color:var(--brand-700)}
+  .note{max-width:1120px;margin:14px auto 0;padding:0 20px;font-size:14px;color:var(--ink-500)}
+
+  .nav{background:#fff;border-bottom:1px solid var(--line);height:64px;display:flex;align-items:center;justify-content:center;gap:22px;font-size:15px;color:var(--ink-700)}
+  .nav .on{color:var(--brand-900);font-weight:700;border-bottom:2px solid var(--brand-900);padding-bottom:4px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- headers ---------- */
+  .hA{background:linear-gradient(120deg,var(--brand-900),#2b0f55);color:#fff;padding:36px 0 34px}
+  .hA h1{font-size:clamp(26px,3.2vw,36px);line-height:1.25}
+  .hA p{margin-top:8px;color:#d9cff0;font-size:16px;max-width:62ch}
+  .hB{padding:44px 0 8px}
+  .hB .eyebrow{font-size:14px;font-weight:600;color:var(--brand-600)}
+  .hB h1{font-size:clamp(28px,3.4vw,40px);line-height:1.2;color:var(--brand-900);margin-top:4px}
+  .hB p{margin-top:10px;color:var(--ink-700);font-size:16px;max-width:62ch}
+
+  /* ---------- groups ---------- */
+  section.list{padding:36px 0 72px}
+  .grp + .grp{margin-top:48px}
+  .grp-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:16px}
+  .grp-h h2{font-size:24px;color:var(--brand-900);line-height:1.3}
+  .count{font-size:13px;font-weight:600;color:var(--brand-700);background:var(--brand-100);border-radius:999px;padding:2px 10px}
+  .grp-note{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:3px solid var(--brand-600);border-radius:var(--r-md);padding:12px 16px;font-size:14px;color:var(--ink-700);margin-bottom:18px}
+  .grp-note svg{flex:none;margin-top:3px;color:var(--brand-600)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .gridH{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+
+  /* ---------- shared card bits ---------- */
+  .card{position:relative;isolation:isolate;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);display:flex;flex-direction:column;transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
+  .card:hover{transform:translateY(-4px);border-color:var(--brand-200);box-shadow:0 16px 32px rgba(40,16,90,.10)}
+  .card:has(h3 a:focus-visible){outline:2px solid var(--brand-600);outline-offset:3px}
+  .card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+  .card h3 a:focus-visible{outline:none}
+  .card h3{color:var(--brand-900);line-height:1.35;font-weight:700}
+  .on-top{position:relative;z-index:2}
+
+  .avatar{border-radius:50%;display:grid;place-items:center;font-weight:700;border:4px solid #fff;box-shadow:0 8px 18px rgba(40,16,90,.16);flex:none;background:linear-gradient(135deg,var(--brand-100),var(--brand-200));color:var(--brand-700);transition:transform .25s var(--ease)}
+  .card:hover .avatar{transform:scale(1.04)}
+  .avatar.founder{background:linear-gradient(135deg,var(--brand-600),var(--brand-800));color:var(--gold-300)}
+  .avatar.f{background:linear-gradient(135deg,#f6eefc,#e6d6f6);color:#7a4ca8}
+  .pill{display:inline-block;border-radius:999px;background:#f3ecf8;color:var(--brand-900);font-size:13px;font-weight:600;padding:3px 12px}
+  .badge-founder{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,var(--brand-600),var(--brand-700));color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+  .subj{font-size:14.5px;color:var(--ink-700);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .fact{display:inline-flex;align-items:flex-start;gap:6px;font-size:13px;color:var(--ink-500);text-align:left}
+  .fact svg{flex:none;margin-top:2px;color:var(--brand-600)}
+  .fact span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+
+  /* footer: always the same height, same place → cards line up */
+  .foot{margin-top:auto;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;min-height:64px}
+  .foot .left{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+  .profile{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--brand-700);white-space:nowrap;padding:8px 10px;border-radius:999px;min-height:44px}
+  .profile svg{transition:transform .2s var(--ease)}
+  .card:hover .profile svg{transform:translateX(3px)}
+  .purdah{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#7a4ca8;background:#f6effc;border-radius:999px;padding:5px 11px}
+
+  /* audio mini-player */
+  .player{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+  .play{position:relative;z-index:2;flex:none;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--brand-700);color:#fff;box-shadow:0 6px 14px rgba(74,35,144,.28);transition:transform .15s var(--ease),background .2s var(--ease)}
+  .play:hover{background:var(--brand-600)}
+  .play:active{transform:scale(.94)}
+  .play:focus-visible{outline:2px solid var(--brand-600);outline-offset:3px}
+  .play .i-pause{display:none}
+  .player.is-playing .play .i-play{display:none}
+  .player.is-playing .play .i-pause{display:block}
+  .ptext{min-width:0;flex:1}
+  .ptext .lbl{font-size:13px;font-weight:600;color:var(--brand-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wave{display:flex;align-items:center;gap:2px;height:16px;margin-top:3px}
+  .wave i{flex:1;max-width:4px;border-radius:2px;background:var(--brand-200);transition:background .15s linear}
+  .wave i.done{background:var(--brand-600)}
+  .player.is-playing .wave i.done:last-of-type{animation:none}
+  .time{font-size:12px;color:var(--ink-500);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* ---------- card style 1: vertical ---------- */
+  .v{text-align:center;overflow:hidden}
+  .v .band{position:absolute;inset:0 0 auto;height:76px;background:linear-gradient(120deg,var(--brand-050),var(--gold-050));z-index:-1}
+  .v .top{padding:26px 20px 18px;display:flex;flex-direction:column;align-items:center}
+  .v .avatar{width:96px;height:96px;font-size:28px;margin-bottom:14px}
+  .v h3{font-size:18px}
+  .v .meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+  .v .subj{margin-top:10px;min-height:2.9em}
+  .v .fact{margin-top:8px;justify-content:center}
+  .v .corner{position:absolute;top:12px;right:12px;z-index:2}
+
+  /* ---------- card style 2: horizontal ---------- */
+  .h{border-radius:var(--r-lg)}
+  .h .top{display:flex;gap:18px;align-items:center;padding:20px 20px 16px}
+  .h .avatar{width:92px;height:92px;font-size:26px;border-width:3px}
+  .h .info{min-width:0;flex:1}
+  .h h3{font-size:18px}
+  .h .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .h .subj{margin-top:6px}
+  .h .fact{margin-top:6px}
+
+  /* ---------- card style 3: dashboard style ---------- */
+  .d{--acc:var(--brand-700);--acc-soft:var(--brand-050);--acc-ring:var(--brand-100);overflow:hidden;border-radius:20px}
+  .d.f{--acc:#8a4fb8;--acc-soft:#f8f1fd;--acc-ring:#eadcf6}
+  .d::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s var(--ease);
+    background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--acc) 11%,transparent),transparent 65%)}
+  .d:hover::before{opacity:1}
+  .d:hover{transform:translateY(-3px)}
+  .d-head{display:flex;gap:14px;align-items:center;padding:20px 20px 0}
+  .d .avatar{width:60px;height:60px;font-size:20px;border-width:3px;box-shadow:0 0 0 2px var(--acc-ring),0 6px 14px rgba(40,16,90,.12)}
+  .d-who{min-width:0;flex:1}
+  .d h3{font-size:17px}
+  .d-role{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-500);margin-top:2px}
+  .d-role::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+  .d-head .badge-founder{align-self:flex-start;flex:none}
+  .d-body{padding:16px 20px 18px}
+  .d-label{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;color:var(--ink-500)}
+  .d-chip{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc)}
+  .d-subj{font-size:16px;font-weight:600;color:var(--ink-900);margin-top:8px;line-height:1.45;min-height:2.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .d .fact{margin-top:8px}
+  .d-foot{margin-top:auto;min-height:76px;display:flex;align-items:center;gap:12px;padding:12px 14px 14px 20px;border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,var(--acc-soft))}
+  .d-foot .player{gap:12px}
+  .d .play{width:44px;height:44px;background:var(--acc)}
+  .d .wave{height:30px;gap:3px;margin-top:4px}
+  .d .wave i{max-width:5px;background:var(--acc-ring)}
+  .d .wave i.done{background:var(--acc)}
+  .d-foot .purdah{background:#fff;border:1px solid var(--acc-ring)}
+  .d-foot .spacer{flex:1}
+  @media (prefers-reduced-motion:no-preference){
+    .d{animation:dIn .45s var(--ease) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+    @keyframes dIn{from{opacity:0;transform:translateY(12px)}}
+  }
+
+  .hidden{display:none!important}
+
+  @media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:800px){.gridH{grid-template-columns:1fr}}
+  @media (max-width:580px){
+    .grid{grid-template-columns:1fr}
+    .nav{display:none}
+    .hA{padding:26px 0}.hB{padding:28px 0 4px}
+    .h .avatar{width:76px;height:76px;font-size:22px}
+    .h .top{gap:14px;padding:16px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<div class="switch" role="toolbar" aria-label="ডেমো অপশন">
+  <b>হেডার:</b>
+  <div class="grp" data-group="h">
+    <button data-v="hA" aria-pressed="true">A · ছোট ডার্ক ব্যান্ড</button>
+    <button data-v="hB" aria-pressed="false">B · হালকা</button>
+  </div>
+  <b>কার্ড:</b>
+  <div class="grp" data-group="c">
+    <button data-v="v" aria-pressed="true">১ · খাড়া কার্ড</button>
+    <button data-v="h" aria-pressed="false">২ · পাশাপাশি কার্ড</button>
+    <button data-v="d" aria-pressed="false">৩ · ড্যাশবোর্ড স্টাইল</button>
+  </div>
+  <b>অডিও (শিক্ষক):</b>
+  <div class="grp" data-group="a">
+    <button data-v="yes" aria-pressed="true">আছে</button>
+    <button data-v="no" aria-pressed="false">নেই</button>
+  </div>
+</div>
+<p class="note">ডেমো: ছবির বদলে নামের আদ্যক্ষর; অডিও প্লেয়ারটি নকল (শব্দ নেই), শুধু দেখতে কেমন লাগবে তা বোঝাতে। লাইভ সাইটে এখনো কোনো শিক্ষকের অডিও আপলোড নেই। সব লেখা বর্তমান সাইট থেকে নেওয়া।</p>
+
+<nav class="nav" aria-hidden="true"><span>হোম</span><span>কোর্সসমূহ</span><span class="on">শিক্ষক-শিক্ষিকা</span><span>মতামত</span><span>রুকইয়াহ সাপোর্ট</span><span>দ্বীনি জ্ঞান</span></nav>
+
+<header class="hA" data-view="hA"><div class="wrap">
+  <h1>যাঁদের সান্নিধ্যে আলোকিত পথচলা</h1>
+  <p>বিষয়ভিত্তিক দক্ষতা, অভিজ্ঞতা ও আন্তরিক যত্নে আপনার শেখার প্রতিটি ধাপে পাশে আছেন আমাদের শিক্ষকবৃন্দ।</p>
+</div></header>
+<header class="hB hidden" data-view="hB"><div class="wrap">
+  <div class="eyebrow">ইলমের সঙ্গী, পথের দিশারি</div>
+  <h1>যাঁদের সান্নিধ্যে আলোকিত পথচলা</h1>
+  <p>বিষয়ভিত্তিক দক্ষতা, অভিজ্ঞতা ও আন্তরিক যত্নে আপনার শেখার প্রতিটি ধাপে পাশে আছেন আমাদের শিক্ষকবৃন্দ।</p>
+</div></header>
+
+<main><section class="list"><div class="wrap">
+  <div class="grp">
+    <div class="grp-h"><h2>শিক্ষক</h2><span class="count" id="cm"></span></div>
+    <div id="male"></div>
+  </div>
+  <div class="grp">
+    <div class="grp-h"><h2>শিক্ষিকা</h2><span class="count" id="cf"></span></div>
+    <div class="grp-note">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg>
+      <span>পরিপূর্ণ পর্দার সাথে পাঠদান। পর্দার প্রতি সম্মান রেখে শিক্ষিকাদের কণ্ঠের রেকর্ডিং প্রকাশ্যে দেওয়া হয় না।</span>
+    </div>
+    <div id="female"></div>
+  </div>
+</div></section></main>
+
+<script>
+const T = [
+  {n:"আলমগীর হোসাইন বারাকাতী", i:"আ", p:"প্রতিষ্ঠাতা পরিচালক", s:"হাদিস ও তাফসির গবেষক", founder:true, rec:"নমুনা ১", dur:84},
+  {n:"হাফেজা ক্বারিয়া মরিয়ম আক্তার", i:"ম", p:"সিনিয়র শিক্ষিকা", s:"কুরআন ও তাজবিদ", f:true},
+  {n:"হাফেজ মাওলানা মাহমুদুল হাসান", i:"মা", p:"সিনিয়র শিক্ষক", s:"কুরআন ও তাজবিদ", rec:"নমুনা ২", dur:112},
+  {n:"আলেমা ক্বারিয়া খাদিজা আক্তার", i:"খা", p:"সিনিয়র শিক্ষিকা", s:"কুরআন, তাজবিদ ও মহিলা বিভাগ", f:true},
+  {n:"হাফেজা ক্বারিয়া আয়েশা আক্তার", i:"আ", p:"শিক্ষিকা", s:"ব্যবহারিক তাজবিদ এবং আধুনিক পদ্ধতিতে কুরআন শিক্ষা", f:true, exp:"৬ বছরের অভিজ্ঞতা এবং নূরানী ট্রেনিং প্রাপ্ত"},
+  {n:"হাফেজ ক্বারী আবু সালেহ", i:"আ", p:"প্রশিক্ষক", s:"কুরআন তিলাওয়াত ও তাজবিদ", rec:"নমুনা ৩", dur:95},
+];
+const BN = "০১২৩৪৫৬৭৮৯", bn = s => String(s).replace(/\d/g, d => BN[d]);
+const fmt = sec => bn(Math.floor(sec/60) + ":" + String(Math.floor(sec%60)).padStart(2,"0"));
+const ic = {
+  arrow:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  shield:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg>',
+  clock:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  star:'<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg>',
+  play:'<svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  pause:'<svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>',
+};
+const BARS = [5,9,13,8,15,11,6,12,16,10,7,13,9,14,6,11,15,8,12,5,10,14,7,11];
+let audioOn = true;
+
+const av = (t, cls) => `<div class="avatar ${t.founder?'founder':t.f?'f':''} ${cls||''}">${t.i}</div>`;
+const founder = `<span class="badge-founder">${ic.star}প্রতিষ্ঠাতা</span>`;
+const profile = `<span class="profile">প্রোফাইল ${ic.arrow}</span>`;
+
+function footer(t){
+  let left = "";
+  if (t.f) left = `<span class="purdah">${ic.shield}পর্দার সাথে পাঠদান</span>`;
+  else if (audioOn && t.rec) left = `
+    <div class="player on-top" data-dur="${t.dur}">
+      <button class="play" type="button" aria-label="${t.n} — ${t.rec} শুনুন">${ic.play}${ic.pause}</button>
+      <div class="ptext"><div class="lbl">তিলাওয়াত · ${t.rec}</div>
+        <div class="wave" aria-hidden="true">${BARS.map(h=>`<i style="height:${h}px"></i>`).join("")}</div></div>
+      <span class="time">${fmt(t.dur)}</span>
+    </div>`;
+  return `<div class="foot"><div class="left">${left}</div>${(audioOn && t.rec && !t.f) ? `<span class="profile" aria-hidden="true">${ic.arrow}</span>` : profile}</div>`;
+}
+
+const cardV = t => `<article class="card v">
+  <span class="band" aria-hidden="true"></span>
+  ${t.founder?`<span class="corner">${founder}</span>`:""}
+  <div class="top">${av(t)}
+    <h3><a href="#">${t.n}</a></h3>
+    <div class="meta"><span class="pill">${t.p}</span></div>
+    <p class="subj">${t.s}</p>
+    ${t.exp?`<span class="fact">${ic.clock}<span>${t.exp}</span></span>`:""}
+  </div>
+  ${footer(t)}
+</article>`;
+
+const cardH = t => `<article class="card h">
+  <div class="top">${av(t)}
+    <div class="info"><h3><a href="#">${t.n}</a></h3>
+      <div class="meta"><span class="pill">${t.p}</span>${t.founder?founder:""}</div>
+      <p class="subj">${t.s}</p>
+      ${t.exp?`<span class="fact">${ic.clock}<span>${t.exp}</span></span>`:""}
+    </div>
+  </div>
+  ${footer(t)}
+</article>`;
+
+const book = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5"/></svg>';
+function footD(t){
+  if (!t.f && audioOn && t.rec) return `<div class="d-foot">
+    <div class="player on-top" data-dur="${t.dur}">
+      <button class="play" type="button" aria-label="${t.n} — ${t.rec} শুনুন">${ic.play}${ic.pause}</button>
+      <div class="ptext"><div class="lbl">তিলাওয়াত · ${t.rec}</div>
+        <div class="wave" aria-hidden="true">${BARS.concat(BARS.slice(0,8)).map(h=>`<i style="height:${Math.round(h*1.7)}px"></i>`).join("")}</div></div>
+      <span class="time">${fmt(t.dur)}</span></div></div>`;
+  return `<div class="d-foot">${t.f?`<span class="purdah">${ic.shield}পর্দার সাথে পাঠদান</span>`:""}<span class="spacer"></span>${profile}</div>`;
+}
+const cardD = (t,i) => `<article class="card d ${t.f?"f":""}" style="--i:${i}">
+  <div class="d-head">${av(t)}
+    <div class="d-who"><h3><a href="#">${t.n}</a></h3><span class="d-role">${t.p}</span></div>
+    ${t.founder?founder:""}
+  </div>
+  <div class="d-body">
+    <div class="d-label"><span class="d-chip">${book}</span>যা পড়ান</div>
+    <p class="d-subj">${t.s}</p>
+    ${t.exp?`<span class="fact">${ic.clock}<span>${t.exp}</span></span>`:""}
+  </div>
+  ${footD(t)}
+</article>`;
+
+document.addEventListener("pointermove", e => {
+  const c = e.target.closest && e.target.closest(".d"); if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  c.style.setProperty("--my", (e.clientY - r.top) + "px");
+});
+
+let style = "v";
+function render(){
+  stopAll();
+  const fn = {v:cardV, h:cardH, d:cardD}[style], cls = style === "h" ? "gridH" : "grid";
+  const m = T.filter(t=>!t.f), f = T.filter(t=>t.f);
+  document.getElementById("male").className = cls;
+  document.getElementById("female").className = cls;
+  document.getElementById("male").innerHTML = m.map(fn).join("");
+  document.getElementById("female").innerHTML = f.map(fn).join("");
+  document.getElementById("cm").textContent = bn(m.length) + " জন";
+  document.getElementById("cf").textContent = bn(f.length) + " জন";
+}
+
+/* fake playback: one at a time, progress fills the wave */
+let timer = null, cur = null;
+function stopAll(){ clearInterval(timer); timer = null; if (cur){ cur.classList.remove("is-playing"); } cur = null; }
+document.addEventListener("click", e => {
+  const b = e.target.closest(".play"); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const p = b.closest(".player");
+  if (cur === p){ stopAll(); b.setAttribute("aria-label", b.getAttribute("aria-label").replace("থামান","শুনুন")); return; }
+  stopAll(); cur = p; p.classList.add("is-playing");
+  const bars = [...p.querySelectorAll(".wave i")], dur = +p.dataset.dur, time = p.querySelector(".time");
+  let el = +(p.dataset.pos || 0);
+  timer = setInterval(() => {
+    el = Math.min(dur, el + .25); p.dataset.pos = el;
+    const k = Math.round(el / dur * bars.length);
+    bars.forEach((x,i) => x.classList.toggle("done", i < k));
+    time.textContent = fmt(dur - el);
+    if (el >= dur){ p.dataset.pos = 0; stopAll(); bars.forEach(x=>x.classList.remove("done")); time.textContent = fmt(dur); }
+  }, 250);
+});
+
+document.querySelectorAll(".switch .grp").forEach(g => g.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const grp = g.dataset.group, v = b.dataset.v;
+  if (grp === "h") document.querySelectorAll("[data-view]").forEach(el => el.classList.toggle("hidden", el.dataset.view !== v));
+  if (grp === "c") { style = v; render(); }
+  if (grp === "a") { audioOn = v === "yes"; render(); }
+}));
+render();
+</script>
+</body>
+</html>
