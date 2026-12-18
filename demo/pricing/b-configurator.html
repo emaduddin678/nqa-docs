@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>কোর্স ফি — ডিজাইন B: ধাপে ধাপে বাছাই (ডেমো)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#240738; --p50:#f8f5fb; --p100:#efe7f5; --p200:#dcccea; --p300:#b79bd1; --p600:#562c80; --p700:#3a1378;
+  --ivory:#fbf8f2; --ivory2:#f3ede1; --ink:#1c1426; --ink2:#4a4155; --ink3:#686073; --line:#e7e1ee; --ok:#1f7a4d; --okbg:#e8f5ee;
+  --ease:cubic-bezier(.2,.7,.2,1); --dur:200ms;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Hind Siliguri",system-ui,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.55}
+.demoNote{background:#fff7e0;border-bottom:1px solid #f1dfa6;color:#6b5200;font-size:14px;padding:8px 16px;text-align:center}
+.pagehead{background:var(--p700);color:#faf8fd;padding:40px 0 36px}
+.pagehead h1{margin:0 0 6px;font-size:32px;line-height:1.2}
+.pagehead p{margin:0;color:#e6dcf1;max-width:640px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+main{padding:28px 0 72px}
+
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{font:inherit;font-size:16px;font-weight:600;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.tabs button:hover{border-color:var(--p300);color:var(--brand)}
+.tabs button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+.steps{display:grid;gap:24px;align-content:start}
+.step h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:17px}
+.step h2 .n{width:26px;height:26px;border-radius:999px;background:var(--p50);color:var(--p600);font-size:14px;display:grid;place-items:center;flex:none}
+.step h2 small{margin-left:auto;font-weight:400;font-size:13px;color:var(--ink3)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:48px;min-width:84px;padding:6px 16px;border-radius:12px;border:1px solid var(--line);background:var(--ivory);color:var(--ink);cursor:pointer;
+  transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease),transform 150ms var(--ease)}
+.opt:hover{border-color:var(--p300)}
+.opt:active{transform:scale(.97)}
+.opt .s{font-size:12px;color:var(--ink3)}
+.opt[aria-pressed="true"]{background:var(--p600);border-color:var(--p600);color:#fff}
+.opt[aria-pressed="true"] .s{color:#e6dcf1}
+.opt.wide{align-items:flex-start;min-width:0;flex:1 1 240px;text-align:left;padding:10px 16px}
+.opt:focus-visible,.cta:focus-visible,.tabs button:focus-visible{outline:2px solid var(--p600);outline-offset:2px}
+.hint{margin:8px 0 0;font-size:13px;color:var(--ink3)}
+
+/* summary */
+.sum{position:sticky;top:16px;align-self:start;background:var(--brand);color:#faf8fd;border-radius:18px;padding:24px;overflow:hidden}
+.sum::before{content:"";position:absolute;inset:auto -60px -80px auto;width:220px;height:220px;border-radius:999px;background:radial-gradient(closest-side,rgba(167,127,216,.35),transparent);pointer-events:none}
+.sum .k{font-size:12px;font-weight:600;letter-spacing:.3px;color:var(--p300);margin:0 0 6px}
+.sum h3{margin:0;font-size:21px;line-height:1.3}
+.sum .meta{margin:4px 0 18px;font-size:14px;color:#d9cde6}
+.box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+.box .lab{display:flex;justify-content:space-between;font-size:13px;color:#d9cde6;margin:0}
+.box .lab s{color:#b9a8cc}
+.amt{font-size:38px;font-weight:700;line-height:1.15;letter-spacing:-.3px;margin:2px 0 0}
+.amt small{font-size:15px;font-weight:400;color:#d9cde6}
+.saved{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#bff0d4;background:rgba(31,122,77,.35);border-radius:999px;padding:1px 10px}
+.lines{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:6px;font-size:14px}
+.lines li{display:flex;justify-content:space-between;gap:12px;color:#e6dcf1}
+.lines li b{color:#fff;font-weight:600}
+.lines li.tot{padding-top:6px;border-top:1px dashed rgba(255,255,255,.18);color:#fff;font-weight:600}
+.feats{list-style:none;margin:18px 0 20px;padding:0;display:grid;gap:7px;font-size:14px;color:#e6dcf1}
+.feats li{display:flex;gap:8px}
+.feats svg{flex:none;margin-top:4px;color:var(--p300)}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;background:var(--ivory);color:var(--brand);font-weight:700;font-size:16px;text-decoration:none;
+  transition:background-color var(--dur) var(--ease),transform 150ms var(--ease)}
+.cta:hover{background:#fff}
+.cta:active{transform:scale(.97)}
+.cta svg{transition:translate var(--dur) var(--ease)}
+.cta:hover svg{translate:3px 0}
+.ask{display:block;text-align:center;margin-top:10px;font-size:14px;color:#d9cde6}
+.ask:hover{color:#fff}
+
+/* all prices table (also what crawlers read) */
+.all{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.all summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.all summary::-webkit-details-marker{display:none}
+.all summary svg{transition:rotate var(--dur) var(--ease)}
+.all[open] summary svg{rotate:180deg}
+.all table{width:calc(100% - 40px);margin:0 20px 20px;border-collapse:collapse;font-size:15px}
+.all th,.all td{padding:10px 12px;border-top:1px solid var(--line);text-align:left}
+.all th{font-size:13px;color:var(--ink3);font-weight:600;background:var(--ivory)}
+.terms{margin:16px 0 0;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 18px}
+.terms a{color:var(--p600);font-weight:600;text-decoration:none}
+
+/* mobile bottom bar */
+.bar{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .pop{animation:pop 220ms var(--ease)}
+  @keyframes pop{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media (max-width:960px){
+  .studio{grid-template-columns:1fr;padding:20px}
+  .sum{position:static}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .pagehead{padding:26px 0 24px}.pagehead h1{font-size:26px}
+  .tabs{flex-wrap:nowrap}
+  .tabs button{flex:1;padding:0 8px;font-size:14px}
+  .studio{padding:16px;border-radius:16px}
+  .opt{min-width:0;flex:1 1 calc(33% - 8px)}
+  .opts.col .opt{flex:1 1 100%;align-items:flex-start}
+  .step h2 small{display:none}
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(36,7,56,.08)}
+  .bar .p{flex:1;line-height:1.25}
+  .bar .p b{display:block;font-size:20px;color:var(--brand)}
+  .bar .p span{font-size:12px;color:var(--ink3)}
+  .bar a{min-height:46px;display:flex;align-items:center;padding:0 18px;border-radius:999px;background:var(--p600);color:#fff;font-weight:600;text-decoration:none}
+  main{padding-bottom:96px}
+}
+</style>
+</head>
+<body>
+<div class="demoNote">ডিজাইন B · ধাপে ধাপে বাছাই · দাম নমুনা, আসল পেজে Admin থেকে আসবে</div>
+<section class="pagehead"><div class="wrap">
+  <h1>কোর্স ফি</h1>
+  <p>চারটা ধাপে আপনার প্ল্যান বেছে নিন, ডান পাশে ঠিক কত লাগবে দেখুন।</p>
+</div></section>
+
+<main><div class="wrap" id="app">
+  <div class="tabs" role="group" aria-label="ক্লাসের ধরন" data-ctl="format">
+    <button type="button" data-v="private" aria-pressed="true">১:১ ব্যক্তিগত</button>
+    <button type="button" data-v="group" aria-pressed="false">১:৬ গ্রুপ</button>
+    <button type="button" data-v="short" aria-pressed="false">ওয়ান-টাইম</button>
+  </div>
+
+  <section class="studio" aria-label="প্ল্যান বাছাই">
+    <div class="steps" data-steps></div>
+    <aside class="sum pop" data-sum aria-live="polite"></aside>
+  </section>
+
+  <details class="all" data-all>
+    <summary>সব দাম এক টেবিলে দেখুন<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div data-table></div>
+  </details>
+  <p class="terms"><span>ভর্তি ফি প্রত্যেক শিক্ষার্থীর জন্য একবার</span><span>১৬ তারিখ থেকে শুরু করলে প্রথম মাস অর্ধেক</span><a href="#">পেমেন্ট নীতি পড়ুন →</a></p>
+</div></main>
+
+<div class="bar" data-bar></div>
+
+<script>
+(function(){
+  'use strict';
+  /* SAMPLE data, the same as the other demos. Real page reads Admin. */
+  var COURSES={ modern:'আধুনিক পদ্ধতিতে কুরআন শিক্ষা', nazera:'সাবলীল কুরআন পাঠ - নাজেরা', hifz:'কুরআন হিফজ ও মুরাজাআহ' };
+  var D={
+    private:{ admission:500, recommended:3, minutes:{30:600,45:900}, days:[1,2,3,4,5],
+      benefits:['লাইভ ১:১ ক্লাসে শিক্ষকের পূর্ণ মনোযোগ','কায়েদা, ওয়ার্কশিট ও PDF অন্তর্ভুক্ত','আগে ৩০ মিনিটের ফ্রি ট্রায়াল ক্লাস'] },
+    group:{ admission:300, plans:{ modern:[[3,1000]], nazera:[[3,1000],[4,1300],[5,1600]], hifz:[[4,1600],[5,2000]] },
+      benefits:['ছোট ব্যাচ, সর্বোচ্চ ৬ জন','নির্দিষ্ট সময়সূচি','আগে ৩০ মিনিটের ফ্রি ১:১ ট্রায়াল'] },
+    short:[ {id:'q24',name:'মাত্র ২৪ দিনে কুরআন শিক্ষা',meta:'২৪টি লাইভ ক্লাস',fee:1499}, {id:'fiqh',name:'ফিকহুল মুআমালাত',meta:'হালাল ব্যবসা ও লেনদেন',fee:2200} ]
+  };
+  var MAX=4, BN='০১২৩৪৫৬৭৮৯';
+  function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d];});}
+  function tk(n){return '৳'+bn(Math.round(n).toLocaleString('en-US'));}
+  function quote(fee,n,adm){var g=fee*n,off=(n>=2?Math.round(fee*.1):0)+(n>=3?Math.round(fee*.15)*(n-2):0);return {gross:g,net:g-off,off:off,adm:adm*n,first:g-off+adm*n};}
+  var CHECK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
+  var S={format:'private',course:'nazera',days:3,minutes:30,members:1,gcourse:'nazera',gdays:4,short:'q24'};
+  var app=document.getElementById('app'), $=function(s){return document.querySelector(s);};
+
+  function opt(ctl,v,label,sub,on,wide){
+    return '<button type="button" class="opt'+(wide?' wide':'')+'" data-set="'+ctl+'" data-v="'+v+'" aria-pressed="'+on+'">'+label+(sub?'<span class="s">'+sub+'</span>':'')+'</button>';
+  }
+  function step(n,title,side,body){return '<div class="step"><h2><span class="n">'+bn(n)+'</span>'+title+(side?'<small>'+side+'</small>':'')+'</h2>'+body+'</div>';}
+  function famStep(n){
+    var b=''; for(var i=1;i<=MAX;i++){ b+=opt('members',i,bn(i)+' জন',i===1?'':(i===2?'২য় জন −১০%':'৩য় থেকে −১৫%'),S.members===i); }
+    return step(n,'পরিবারের সদস্য','সবার জন্য একই প্ল্যান','<div class="opts">'+b+'</div><p class="hint">'+bn(MAX)+' জনের বেশি হলে WhatsApp-এ জানুন।</p>');
+  }
+
+  function render(){
+    var steps='', sum='', bar='';
+    if(S.format==='private'){
+      var f=D.private, per=f.minutes[S.minutes];
+      var c=''; Object.keys(COURSES).forEach(function(k){c+=opt('course',k,COURSES[k],'',S.course===k);});
+      var d=''; f.days.forEach(function(x){d+=opt('days',x,bn(x)+' দিন',tk(per*x),S.days===x);});
+      var m=''; [30,45].forEach(function(x){m+=opt('minutes',x,bn(x)+' মিনিট','',S.minutes===x);});
+      steps=step(1,'কোর্স','তিন কোর্সে একই ফি','<div class="opts col">'+c+'</div>')
+        +step(2,'সপ্তাহে কয় দিন','দামগুলো ১ জনের, মাসিক','<div class="opts">'+d+'</div>')
+        +step(3,'প্রতিটি ক্লাসের সময়','','<div class="opts">'+m+'</div>')
+        +famStep(4);
+      var fee=per*S.days, cls=S.days*4;
+      sum=summary(COURSES[S.course], 'সপ্তাহে '+bn(S.days)+' দিন · '+bn(S.minutes)+' মিনিট · মাসে '+bn(cls)+'টি ক্লাস', fee, f.admission, cls, f.benefits, S.days===f.recommended);
+    } else if(S.format==='group'){
+      var g=D.group, plans=g.plans[S.gcourse];
+      if(!plans.some(function(p){return p[0]===S.gdays;})) S.gdays=plans[plans.length-1][0];
+      var gc=''; Object.keys(COURSES).forEach(function(k){gc+=opt('gcourse',k,COURSES[k],'',S.gcourse===k);});
+      var gd=''; plans.forEach(function(p){gd+=opt('gdays',p[0],bn(p[0])+' দিন',tk(p[1]),S.gdays===p[0]);});
+      steps=step(1,'কোর্স','','<div class="opts col">'+gc+'</div>')
+        +step(2,'সপ্তাহে কয় দিন','কোর্সভেদে আলাদা','<div class="opts">'+gd+'</div><p class="hint">প্রতিটি গ্রুপ ক্লাস নির্দিষ্ট সময়ে, পরের ব্যাচ কবে শুরু WhatsApp-এ জানুন।</p>')
+        +famStep(3);
+      var gp=plans.filter(function(p){return p[0]===S.gdays;})[0];
+      sum=summary(COURSES[S.gcourse]+' · ১:৬ গ্রুপ','সপ্তাহে '+bn(S.gdays)+' দিন · মাসে প্রায় '+bn(S.gdays*4)+'টি ক্লাস', gp[1], g.admission, S.gdays*4, g.benefits, false);
+    } else {
+      var s=''; D.short.forEach(function(x){s+=opt('short',x.id,'<b>'+x.name+'</b>',x.meta+' · '+tk(x.fee),S.short===x.id,true);});
+      steps=step(1,'কোর্স বেছে নিন','একবারে পরিশোধ','<div class="opts">'+s+'</div><p class="hint">ওয়ান-টাইম কোর্সে ভর্তি ফি নেই, পরিবারের ছাড় শুধু মাসিক ফিতে।</p>');
+      var sc=D.short.filter(function(x){return x.id===S.short;})[0];
+      sum='<p class="k">আপনার বাছাই</p><h3>'+sc.name+'</h3><p class="meta">'+sc.meta+' · ওয়ান-টাইম</p>'
+        +'<div class="box"><p class="lab"><span>কোর্স ফি</span></p><p class="amt">'+tk(sc.fee)+' <small>একবার</small></p>'
+        +'<ul class="lines"><li><span>ভর্তি ফি</span><b>নেই</b></li><li class="tot"><span>মোট</span><b>'+tk(sc.fee)+'</b></li></ul></div>'
+        +'<ul class="feats"><li>'+CHECK+'<span>একবারে পরিশোধ, কোনো মাসিক বিল নেই</span></li></ul>'
+        +'<a class="cta" href="#">ভর্তি হোন'+ARROW+'</a><a class="ask" href="https://wa.me/8801577301161" target="_blank" rel="noopener noreferrer">প্রশ্ন আছে? WhatsApp-এ জানুন</a>';
+      bar='<span class="p"><b>'+tk(sc.fee)+'</b><span>একবার · ভর্তি ফি নেই</span></span><a href="#">ভর্তি হোন</a>';
+    }
+    $('[data-steps]').innerHTML=steps;
+    var se=$('[data-sum]'); se.innerHTML=sum; se.classList.remove('pop'); void se.offsetWidth; se.classList.add('pop');
+    if(!bar){ var q=lastQ; bar='<span class="p"><b>'+tk(q.net)+' <small style="font-size:13px;font-weight:400;color:var(--ink3)">/ মাস</small></b><span>প্রথম মাসে '+tk(q.first)+' (ভর্তি ফি সহ)</span></span><a href="#">ফ্রি ট্রায়াল</a>'; }
+    $('[data-bar]').innerHTML=bar;
+    $('[data-all]').hidden=S.format==='short';
+    table();
+  }
+  var lastQ;
+  function summary(title,meta,fee,adm,cls,feats,rec){
+    var n=S.members, q=quote(fee,n,adm); lastQ=q;
+    return '<p class="k">'+(rec?'★ প্রস্তাবিত প্ল্যান':'আপনার বাছাই')+'</p><h3>'+title+'</h3><p class="meta">'+meta+'</p>'
+      +'<div class="box"><p class="lab"><span>'+(n>1?'মোট মাসিক ফি · '+bn(n)+' জন':'মাসিক ফি')+'</span>'+(n>1?'<s>'+tk(q.gross)+'</s>':'')+'</p>'
+      +'<p class="amt">'+tk(q.net)+' <small>/ মাস</small></p>'+(n>1?'<span class="saved">প্রতি মাসে '+tk(q.off)+' সাশ্রয়</span>':'')
+      +'<ul class="lines"><li><span>প্রতি ক্লাস প্রায়</span><b>'+tk(q.net/(n*cls))+'</b></li>'
+      +'<li><span>ভর্তি ফি (একবার'+(n>1?', '+bn(n)+' জন':'')+')</span><b>'+tk(q.adm)+'</b></li>'
+      +'<li class="tot"><span>প্রথম মাসে মোট</span><b>'+tk(q.first)+'</b></li></ul></div>'
+      +'<ul class="feats">'+feats.map(function(b){return '<li>'+CHECK+'<span>'+b+'</span></li>';}).join('')+'</ul>'
+      +'<a class="cta" href="#">ফ্রি ট্রায়ালে শুরু করুন'+ARROW+'</a>'
+      +'<a class="ask" href="https://wa.me/8801577301161" target="_blank" rel="noopener noreferrer">এই প্ল্যান নিয়ে WhatsApp-এ জানুন</a>';
+  }
+  function table(){
+    var h='';
+    if(S.format==='private'){
+      var f=D.private;
+      h='<table><thead><tr><th>সপ্তাহে</th><th>মাসে ক্লাস</th><th>৩০ মিনিট</th><th>৪৫ মিনিট</th></tr></thead><tbody>'
+        +f.days.map(function(d){return '<tr><td>'+bn(d)+' দিন</td><td>'+bn(d*4)+'টি</td><td>'+tk(f.minutes[30]*d)+'</td><td>'+tk(f.minutes[45]*d)+'</td></tr>';}).join('')+'</tbody></table>';
+    } else if(S.format==='group'){
+      h='<table><thead><tr><th>কোর্স</th><th>সপ্তাহে</th><th>মাসিক ফি</th></tr></thead><tbody>';
+      Object.keys(D.group.plans).forEach(function(k){D.group.plans[k].forEach(function(p){h+='<tr><td>'+COURSES[k]+'</td><td>'+bn(p[0])+' দিন</td><td>'+tk(p[1])+'</td></tr>';});});
+      h+='</tbody></table>';
+    }
+    $('[data-table]').innerHTML=h;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-ctl] button');
+    if(t){ S.format=t.getAttribute('data-v'); t.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===t));}); render(); return; }
+    var o=e.target.closest('[data-set]'); if(!o) return;
+    var k=o.getAttribute('data-set'), v=o.getAttribute('data-v');
+    S[k]= /^(days|minutes|members|gdays)$/.test(k)?Number(v):v;
+    render();
+    var again=document.querySelector('[data-set="'+k+'"][data-v="'+v+'"]'); if(again) again.focus({preventScroll:true});
+  });
+  var h=(location.hash||'').slice(1); if(h==='group'||h==='short'){S.format=h;document.querySelectorAll('[data-ctl] button').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-v')===h));});}
+  if(/m\d/.test(h)) S.members=Number(h.slice(1));
+  render();
+})();
+</script>
+</body>
+</html>

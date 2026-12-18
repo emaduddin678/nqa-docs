@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>কোর্স ফি — v3 (ডেমো)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens from Frontend/src/app/globals.css */
+:root{
+  --brand:#240738; --p50:#f8f5fb; --p100:#efe7f5; --p200:#dcccea; --p300:#b79bd1; --p500:#6b3d99; --p600:#562c80; --p700:#3a1378;
+  --ink:#1c1426; --ink2:#4a4155; --ink3:#686073; --line:#e7e1ee; --bg:#f7f5fa; --ok:#1f7a4d; --okbg:#e8f5ee;
+  --ease:cubic-bezier(.2,.7,.2,1); --dur:200ms;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Hind Siliguri",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.demoNote{background:#fff7e0;border-bottom:1px solid #f1dfa6;color:#6b5200;font-size:14px;padding:8px 16px;text-align:center}
+.pagehead{background:var(--p700);color:#faf8fd;padding:40px 0 36px}
+.pagehead h1{margin:0 0 6px;font-size:32px;line-height:1.2}
+.pagehead p{margin:0;color:#e6dcf1;max-width:640px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+main{padding:28px 0 64px}
+
+/* ---------- Section 1: chooser ---------- */
+.chooser{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 24px;display:grid;gap:16px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.row+.row{border-top:1px solid var(--line);padding-top:16px}
+.grp{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lbl{font-size:14px;color:var(--ink3)}
+.lbl b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+
+.tabs{display:inline-flex;gap:4px;background:var(--p50);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{font:inherit;font-size:16px;display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--ink2);min-height:44px;padding:0 18px;border-radius:10px;cursor:pointer;
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.tabs button:hover{color:var(--brand)}
+.tabs button[aria-pressed="true"]{background:var(--brand);color:#fff;font-weight:600}
+.seg{display:inline-flex;background:var(--p50);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button,.chip{font:inherit;font-size:15px;border:0;background:transparent;color:var(--ink2);padding:0 16px;min-height:40px;border-radius:999px;cursor:pointer;
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.seg button:hover{color:var(--brand)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand);font-weight:600;box-shadow:0 1px 2px rgba(36,7,56,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff}
+.chip:hover{border-color:var(--p300)}
+.chip[aria-pressed="true"]{border-color:var(--p600);color:var(--p600);font-weight:600;background:var(--p50)}
+.tabs button:focus-visible,.seg button:focus-visible,.chip:focus-visible,.step button:focus-visible{outline:2px solid var(--p600);outline-offset:2px}
+
+.fam{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;background:var(--p50);border:1px solid var(--line);border-radius:999px;padding:3px}
+.step button{width:40px;height:40px;border:0;border-radius:999px;background:#fff;color:var(--brand);cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 2px rgba(36,7,56,.1);
+  transition:transform 150ms var(--ease),opacity var(--dur) var(--ease)}
+.step button:active{transform:scale(.92)}
+.step button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.step output{min-width:36px;text-align:center;font-weight:700;font-size:17px}
+.save{font-size:13px;font-weight:600;color:var(--ok);background:var(--okbg);border-radius:999px;padding:3px 10px}
+.note{font-size:14px;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.note svg{color:var(--ok)}
+
+/* ---------- Section 2: cards ---------- */
+.cardsHead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:32px 0 4px}
+.cardsHead h2{margin:0;font-size:22px}
+.cardsHead p{margin:0;font-size:14px;color:var(--ink3)}
+.cards{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:16px;padding-top:16px}
+.card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 20px 20px;
+  transition:translate var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.card:hover{translate:0 -3px;border-color:var(--p200)}
+.card.rec{border:2px solid var(--p600);padding:23px 19px 19px}
+.card.dark{background:var(--brand);border-color:var(--brand);color:#faf8fd}
+.card.dark .meta,.card.dark .feats{color:#d9cde6}
+.card.dark .medal{background:rgba(255,255,255,.1);color:#fff}
+.card.dark .btn{background:#fff;color:var(--brand);border-color:#fff}
+.card.dark .ask{color:#d9cde6}
+.ribbon{position:absolute;top:-12px;left:50%;translate:-50% 0;background:var(--p600);color:#fff;font-size:12px;font-weight:600;padding:2px 12px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.medal{width:40px;height:40px;border-radius:10px;background:var(--p50);color:var(--p600);display:grid;place-items:center;margin-bottom:14px}
+.card h3{margin:0;font-size:20px;font-weight:700;line-height:1.3}
+.meta{margin:2px 0 16px;font-size:14px;color:var(--ink3)}
+.labRow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lab{font-size:13px;color:var(--ink3);margin:0}
+.was{font-size:14px;color:var(--ink3)}
+.price{display:flex;align-items:baseline;gap:4px;margin:0 0 4px}
+.price .amt{font-size:34px;font-weight:700;color:var(--brand);line-height:1.15;letter-spacing:-.3px}
+.price .per{font-size:14px;color:var(--ink3)}
+.card.dark .price .amt{color:#fff;font-size:26px}
+.first{font-size:13px;color:var(--ink2);margin:0 0 10px}
+.saved{align-self:flex-start;font-size:13px;font-weight:600;color:var(--ok);background:var(--okbg);border-radius:999px;padding:2px 10px;margin:0 0 8px}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--p600);background:var(--p50);border:1px solid var(--p100);border-radius:999px;padding:2px 10px}
+.rule{border:0;border-top:1px solid var(--line);margin:18px 0 14px}
+.card.dark .rule{border-color:rgba(255,255,255,.15)}
+.feats{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;font-size:14px;color:var(--ink2)}
+.feats li{display:flex;gap:8px;align-items:flex-start}
+.feats svg{flex:none;margin-top:4px;color:var(--ok)}
+.card.dark .feats svg{color:var(--p300)}
+.foot{margin-top:auto;display:grid;gap:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 16px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;
+  border:1px solid var(--p200);color:var(--p600);background:var(--p50);
+  transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform 150ms var(--ease)}
+.btn:hover{background:var(--p100);border-color:var(--p300)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.ask:focus-visible{outline:2px solid var(--p600);outline-offset:2px}
+.rec .btn{background:var(--p600);border-color:var(--p600);color:#fff}
+.rec .btn:hover{background:var(--p700)}
+.btn svg{transition:translate var(--dur) var(--ease)}
+.btn:hover svg{translate:3px 0}
+.ask{display:flex;align-items:center;justify-content:center;min-height:40px;font-size:14px;color:var(--ink2);text-decoration:none;border-radius:8px}
+.ask:hover{color:var(--p600);text-decoration:underline}
+
+.slim{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;border:1px dashed var(--p200);border-radius:14px;padding:14px 20px;background:#fff}
+.slim .t{flex:1;min-width:200px}
+.slim b{font-size:16px}
+.slim .m{display:block;font-size:13px;color:var(--ink3)}
+.slim .a{font-size:20px;font-weight:700;color:var(--brand)}
+.slim .a small{font-size:13px;font-weight:400;color:var(--ink3)}
+.slim .btn{min-height:42px;background:#fff}
+.terms{margin:18px 0 0;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 18px}
+.terms a{color:var(--p600);font-weight:600;text-decoration:none}
+
+.dots{display:none;justify-content:center;gap:6px;margin-top:10px}
+.dots span{width:6px;height:6px;border-radius:999px;background:var(--p200);transition:width var(--dur) var(--ease),background-color var(--dur) var(--ease)}
+.dots span.on{width:18px;background:var(--p600)}
+
+@media (prefers-reduced-motion:no-preference){
+  .swap{animation:swapIn 220ms var(--ease) both;animation-delay:calc(var(--i,0) * 50ms)}
+  @keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+@media (max-width:1000px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} .fam{margin-left:0} }
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .pagehead{padding:26px 0 24px}
+  .pagehead h1{font-size:26px}
+  .chooser{padding:16px}
+  .tabs{width:100%}
+  .tabs button{flex:1;justify-content:center;padding:0 6px;font-size:15px}
+  .tabs button svg{display:none}
+  .grp{width:100%}
+  .seg{width:100%}
+  .seg button{flex:1;padding:0 8px}
+  .grp>.lbl{width:100%}
+  .fam{width:100%;justify-content:space-between}
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:16px 16px 4px;margin:0 -16px;scroll-padding:0 16px;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 84%;scroll-snap-align:start}
+  .card:hover{translate:none}
+  .dots{display:flex}
+}
+</style>
+</head>
+<body>
+<div class="demoNote">ডেমো v3 · দামগুলো নমুনা, আসল পেজে Admin থেকে আসবে · পরিবারের ছাড় পেমেন্ট নীতি অনুযায়ী আনুমানিক হিসাব</div>
+
+<section class="pagehead"><div class="wrap">
+  <h1>কোর্স ফি</h1>
+  <p>সব কোর্সের ফি এক জায়গায়। ক্লাসের ধরন, সময় আর পরিবারের সদস্য বেছে নিন, মাসিক ফি নিচে দেখুন।</p>
+</div></section>
+
+<main><div class="wrap" id="app">
+
+  <!-- Section 1: chooser -->
+  <section class="chooser" aria-label="প্ল্যান বাছাই">
+    <div class="row">
+      <div class="tabs" role="group" aria-label="ক্লাসের ধরন" data-ctl="format">
+        <button type="button" data-v="private" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>১:১ ব্যক্তিগত</button>
+        <button type="button" data-v="group" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>১:৬ গ্রুপ</button>
+        <button type="button" data-v="short" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ওয়ান-টাইম</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- private: class length -->
+      <div class="grp" data-show="private">
+        <span class="lbl" id="len-l">ক্লাসের সময়</span>
+        <div class="seg" role="group" aria-labelledby="len-l" data-ctl="minutes">
+          <button type="button" data-v="30" aria-pressed="true">৩০ মিনিট</button>
+          <button type="button" data-v="45" aria-pressed="false">৪৫ মিনিট</button>
+        </div>
+      </div>
+      <!-- group: course -->
+      <div class="grp" data-show="group">
+        <span class="lbl" id="crs-l">কোর্স</span>
+        <div class="chips" role="group" aria-labelledby="crs-l" data-ctl="course">
+          <button type="button" class="chip" data-v="nazera" aria-pressed="true">সাবলীল কুরআন পাঠ - নাজেরা</button>
+          <button type="button" class="chip" data-v="hifz" aria-pressed="false">কুরআন হিফজ</button>
+        </div>
+      </div>
+      <!-- short: note -->
+      <p class="note" data-show="short"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>একবারে পরিশোধ · কোনো মাসিক বিল বা ভর্তি ফি নেই</p>
+
+      <!-- family -->
+      <div class="fam" data-show="monthly">
+        <span class="lbl"><b>পরিবারের সদস্য</b>সবার জন্য একই প্ল্যান</span>
+        <div class="step" role="group" aria-label="পরিবারের সদস্য">
+          <button type="button" data-step="-1" aria-label="একজন সদস্য কমান"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <output aria-live="polite" data-members>১</output>
+          <button type="button" data-step="1" aria-label="একজন সদস্য যোগ করুন"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <span class="save">২য় −১০% · ৩য় থেকে −১৫%</span>
+      </div>
+      <p class="note" data-show="short" style="margin-left:auto;color:var(--ink3)">পরিবারের ছাড় শুধু মাসিক ফিতে প্রযোজ্য</p>
+    </div>
+  </section>
+
+  <!-- Section 2: cards -->
+  <section aria-labelledby="cards-h">
+    <div class="cardsHead">
+      <h2 id="cards-h" data-cards-title>মাসিক প্ল্যান</h2>
+      <p data-cards-sub></p>
+    </div>
+    <div class="cards" data-cards></div>
+    <div class="dots" data-dots aria-hidden="true"></div>
+    <div data-slim></div>
+    <p class="terms" data-terms></p>
+  </section>
+
+</div></main>
+
+<script>
+(function(){
+  'use strict';
+  /* SAMPLE data. Real page: package prices, the offer's admission fee,
+     the option's benefits and the recommended plan all come from Admin. */
+  var D = {
+    private:{ admission:500, recommended:3,
+      benefits:['লাইভ ১:১ ক্লাসে শিক্ষকের পূর্ণ মনোযোগ','কায়েদা, ওয়ার্কশিট ও PDF অন্তর্ভুক্ত','নিজের সুবিধামতো ক্লাসের সময়','আগে ৩০ মিনিটের ফ্রি ট্রায়াল ক্লাস'],
+      minutes:{ 30:[[1,600],[2,1200],[3,1800],[4,2400],[5,3000]], 45:[[1,900],[2,1800],[3,2700],[4,3600],[5,4500]] } },
+    group:{ admission:300,
+      benefits:['ছোট ব্যাচ, সর্বোচ্চ ৬ জন','নির্দিষ্ট সময়সূচি','কায়েদা, ওয়ার্কশিট ও PDF অন্তর্ভুক্ত','আগে ৩০ মিনিটের ফ্রি ১:১ ট্রায়াল'],
+      courses:{ nazera:{ name:'সাবলীল কুরআন পাঠ - নাজেরা', recommended:4, plans:[[3,1000],[4,1300],[5,1600]] },
+                hifz:{ name:'কুরআন হিফজ', recommended:4, plans:[[4,1600],[5,2000]] } } },
+    short:[
+      { name:'মাত্র ২৪ দিনে কুরআন শিক্ষা', meta:'ওয়ান-টাইম · ২৪টি ক্লাস', fee:1499, feats:['২৪টি লাইভ ক্লাস','একবারে পরিশোধ, কোনো মাসিক বিল নেই','কোনো ভর্তি ফি নেই'] },
+      { name:'ফিকহুল মুআমালাত', meta:'ওয়ান-টাইম কোর্স', fee:2200, feats:['হালাল ব্যবসা ও লেনদেনের প্রয়োজনীয় বিষয়','একবারে পরিশোধ, কোনো মাসিক বিল নেই','কোনো ভর্তি ফি নেই'] }
+    ]
+  };
+  var MAX = 4;
+  var ICON = {
+    1:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    2:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+    3:'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    4:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M17 14h-6M13 18H7"/>',
+    5:'<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>',
+    g:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    s:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    c:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'
+  };
+  function svg(p,s,w){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||1.8)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+  var CHECK=svg('<path d="M20 6 9 17l-5-5"/>',13,2.8), ARROW=svg('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',16,2.2);
+  var COINS=svg('<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4"/>',13);
+  var STAR='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+  var BN='০১২৩৪৫৬৭৮৯';
+  function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d];});}
+  function tk(n){return '৳'+bn(Math.round(n).toLocaleString('en-US'));}
+
+  /* Policy v6 §5.2: 2nd member −10%, 3rd and each further −15% of monthly tuition.
+     Admission is per student, not discounted. */
+  function quote(fee,n,adm){
+    var gross=fee*n, off=(n>=2?Math.round(fee*.10):0)+(n>=3?Math.round(fee*.15)*(n-2):0);
+    return { gross:gross, net:gross-off, off:off, first:gross-off+adm*n, adm:adm*n };
+  }
+
+  var S={format:'private',minutes:30,course:'nazera',members:1};
+  var app=document.getElementById('app');
+  var $=function(s){return app.querySelector(s);};
+
+  function card(o,i){
+    return '<article class="card swap'+(o.rec?' rec':'')+(o.dark?' dark':'')+'" style="--i:'+i+'"'+(o.rec?' data-rec':'')+'>'
+      +(o.rec?'<span class="ribbon">'+STAR+'প্রস্তাবিত</span>':'')
+      +'<span class="medal">'+svg(o.icon)+'</span>'
+      +'<h3>'+o.title+'</h3><p class="meta">'+o.meta+'</p>'
+      +o.priceHtml
+      +'<hr class="rule"><ul class="feats">'+o.feats.map(function(b){return '<li>'+CHECK+'<span>'+b+'</span></li>';}).join('')+'</ul>'
+      +'<div class="foot"><a class="btn" href="'+(o.href||'#')+'"'+(o.ext?' target="_blank" rel="noopener noreferrer"':'')+'>'+o.cta+ARROW+'</a>'
+      +'<a class="ask" href="'+(o.askHref||'https://wa.me/8801577301161')+'" target="_blank" rel="noopener noreferrer">'+o.ask+'</a></div></article>';
+  }
+  function monthlyPrice(fee,adm,classes){
+    var n=S.members, q=quote(fee,n,adm);
+    return '<div class="labRow"><p class="lab">'+(n===1?'মাসিক ফি':'মোট মাসিক ফি · '+bn(n)+' জন')+'</p>'+(n>1?'<s class="was">'+tk(q.gross)+'</s>':'')+'</div>'
+      +'<p class="price"><span class="amt">'+tk(q.net)+'</span><span class="per">/ মাস</span></p>'
+      +(n>1?'<span class="saved">প্রতি মাসে '+tk(q.off)+' সাশ্রয়</span>':'')
+      +'<p class="first">প্রথম মাসে '+tk(q.first)+(n>1?' ('+bn(n)+' জনের ভর্তি ফি সহ)':' (ভর্তি ফি '+tk(q.adm)+' সহ)')+'</p>'
+      +'<span class="pill">'+COINS+'প্রতি ক্লাস প্রায় '+tk(q.net/(n*classes))+'</span>';
+  }
+
+  function render(){
+    var html='', slim='', cols=4, title='মাসিক প্ল্যান', sub='';
+    document.querySelectorAll('[data-show]').forEach(function(el){
+      var w=el.getAttribute('data-show');
+      el.hidden = w==='monthly' ? S.format==='short' : w!==S.format;
+    });
+    if(S.format==='private'){
+      var f=D.private, list=f.minutes[S.minutes], big=list.filter(function(p){return p[0]>1;}), one=list.filter(function(p){return p[0]===1;})[0];
+      cols=big.length; sub='১:১ ব্যক্তিগত · প্রতিটি ক্লাস '+bn(S.minutes)+' মিনিট';
+      html=big.map(function(p,i){ var d=p[0];
+        return card({ rec:d===f.recommended, icon:ICON[d], title:'সপ্তাহে '+bn(d)+' দিন', meta:'মাসে '+bn(d*4)+'টি ক্লাস · প্রতিটি '+bn(S.minutes)+' মিনিট',
+          priceHtml:monthlyPrice(p[1],f.admission,d*4), feats:f.benefits, cta:'ফ্রি ট্রায়ালে শুরু করুন', ask:'এই প্ল্যান নিয়ে WhatsApp-এ জানুন' },i); }).join('');
+      if(one){ var q1=quote(one[1],S.members,f.admission);
+        slim='<div class="slim swap"><span class="t"><b>সপ্তাহে ১ দিন</b><span class="m">মাসে ৪টি ক্লাস · প্রতিটি '+bn(S.minutes)+' মিনিট'+(S.members>1?' · '+bn(S.members)+' জনের মোট':'')+'</span></span>'
+          +'<span class="a">'+tk(q1.net)+' <small>/ মাস</small></span><a class="btn" href="#">ফ্রি ট্রায়াল নিন'+ARROW+'</a></div>'; }
+    } else if(S.format==='group'){
+      var g=D.group, c=g.courses[S.course];
+      cols=c.plans.length+1; sub='১:৬ গ্রুপ · '+c.name;
+      html=c.plans.map(function(p,i){ var d=p[0];
+        return card({ rec:d===c.recommended, icon:ICON.g, title:'সপ্তাহে '+bn(d)+' দিন', meta:'মাসে প্রায় '+bn(d*4)+'টি গ্রুপ ক্লাস',
+          priceHtml:monthlyPrice(p[1],g.admission,d*4), feats:g.benefits, cta:'ফ্রি ট্রায়ালে শুরু করুন', ask:'এই প্ল্যান নিয়ে WhatsApp-এ জানুন' },i); }).join('')
+        + card({ dark:true, icon:ICON.g, title:'ছোট ব্যাচ, গোছানো শিক্ষা', meta:'এক শিক্ষক, সর্বোচ্চ ছয় শিক্ষার্থী আর নির্দিষ্ট পাঠপরিকল্পনা।',
+          priceHtml:'<p class="lab" style="color:#d9cde6">ভর্তি ফি (একবার)</p><p class="price"><span class="amt">'+tk(g.admission)+'</span></p>',
+          feats:['কোর্সভেদে সপ্তাহে ৩–৫ দিন','যোগ দেওয়ার আগে ফ্রি ১:১ ট্রায়াল','পরের ব্যাচ কবে শুরু, WhatsApp-এ জানুন'],
+          cta:'গ্রুপ নিয়ে জানুন', href:'https://wa.me/8801577301161', ext:true, ask:'পেমেন্ট নীতি দেখুন', askHref:'#' }, c.plans.length);
+    } else {
+      title='ওয়ান-টাইম কোর্স'; sub='একবার পরিশোধ, পুরো কোর্স'; cols=3;
+      html=D.short.map(function(s,i){
+        return card({ icon:ICON.s, title:s.name, meta:s.meta,
+          priceHtml:'<p class="lab">কোর্স ফি</p><p class="price"><span class="amt">'+tk(s.fee)+'</span><span class="per">/ একবার</span></p><p class="first">ভর্তি ফি নেই</p>',
+          feats:s.feats, cta:'ভর্তি হোন', ask:'কোর্সের বিস্তারিত দেখুন', askHref:'#' },i); }).join('')
+        + card({ dark:true, icon:ICON.c, title:'অন্য কোর্স খুঁজছেন?', meta:'তাজবীদ, নাহু-সরফ, সিরাহসহ আরও বিশেষায়িত কোর্স।',
+          priceHtml:'<p class="lab" style="color:#d9cde6">ফি</p><p class="price"><span class="amt">অনুরোধে জানানো হয়</span></p>',
+          feats:['লেভেল দেখে কোর্স বাছাইয়ে সাহায্য','ফি ও সময় WhatsApp-এ','সব কোর্সের তালিকা দেখুন'],
+          cta:'WhatsApp-এ কথা বলুন', href:'https://wa.me/8801577301161', ext:true, ask:'সব কোর্স দেখুন', askHref:'#' }, D.short.length);
+    }
+    $('[data-cards-title]').textContent=title;
+    $('[data-cards-sub]').textContent=sub;
+    var el=$('[data-cards]'); el.style.setProperty('--cols',cols); el.innerHTML=html;
+    $('[data-slim]').innerHTML=slim;
+    $('[data-terms]').innerHTML = S.format==='short' ? '' :
+      '<span>ভর্তি ফি প্রত্যেক শিক্ষার্থীর জন্য একবার</span><span>১৬ তারিখ থেকে শুরু করলে প্রথম মাস অর্ধেক</span>'
+      +(S.members>=MAX?'<span>'+bn(MAX)+' জনের বেশি হলে WhatsApp-এ জানুন</span>':'')+'<a href="#">পেমেন্ট নীতি পড়ুন →</a>';
+    $('[data-members]').textContent=bn(S.members);
+    $('[data-step="-1"]').disabled=S.members<=1;
+    $('[data-step="1"]').disabled=S.members>=MAX;
+    $('[data-dots]').innerHTML=Array.prototype.map.call(el.children,function(){return '<span></span>';}).join('');
+    var rec=el.querySelector('[data-rec]');
+    if(rec && el.scrollWidth>el.clientWidth){ el.scrollLeft=rec.offsetLeft-16; }
+    dots();
+  }
+  function dots(){
+    var el=$('[data-cards]'), cs=el.children, idx=0, best=1e9;
+    for(var i=0;i<cs.length;i++){var dx=Math.abs(cs[i].offsetLeft-16-el.scrollLeft); if(dx<best){best=dx;idx=i;}}
+    Array.prototype.forEach.call($('[data-dots]').children,function(s,i){s.className=i===idx?'on':'';});
+  }
+  $('[data-cards]').addEventListener('scroll',function(){window.requestAnimationFrame(dots);},{passive:true});
+
+  app.addEventListener('click',function(e){
+    var st=e.target.closest('[data-step]');
+    if(st){ S.members=Math.max(1,Math.min(MAX,S.members+Number(st.getAttribute('data-step')))); render(); var b=$('[data-step="'+st.getAttribute('data-step')+'"]'); if(!b.disabled) b.focus(); return; }
+    var b2=e.target.closest('[data-ctl] button'); if(!b2) return;
+    var g=b2.parentNode, k=g.getAttribute('data-ctl'), v=b2.getAttribute('data-v');
+    S[k]= k==='minutes'?Number(v):v;
+    g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b2));});
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
