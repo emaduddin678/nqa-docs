@@ -369,6 +369,71 @@ form.f{background:rgba(255,255,255,.05);border:1px solid rgba(199,168,255,.28);b
   .close h2{font-size:26px}
 }
 
+/* 12b pricing configurator (from /pricing design B, 1:1 only) */
+.sum [hidden]{display:none!important}
+.plans-s{background:var(--wash)}
+.cfg{margin-top:36px;display:grid;grid-template-columns:1.25fr .9fr;gap:28px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:0 24px 50px -40px rgba(23,6,56,.45)}
+.kind-row{margin-bottom:18px}
+.kind-pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:14px;background:var(--deep);color:#fff;font-weight:700;font-size:15px}
+.st{margin-top:22px}
+.st:first-of-type{margin-top:0}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sh .n{width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--royal);display:grid;place-items:center;font-weight:800;font-size:14px}
+.sh h3{font-size:18px}
+.hintr{margin-left:auto;font-size:13.5px;color:var(--ink-4)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.po{position:relative;min-width:96px;min-height:56px;padding:10px 34px 10px 18px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:border-color .15s,background-color .15s,transform .15s}
+.po:hover{border-color:var(--ink-4)}
+.po:active{transform:scale(.97)}
+.po b{font-size:16px}
+.po small{font-size:13px;color:var(--ink-4);margin-top:2px}
+.po .tk,.kind-pill .tk{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ink-300,#b7aec0);display:grid;place-items:center;color:transparent}
+.kind-pill .tk{position:static;background:#fff;color:var(--deep);border-color:#fff}
+.po.on{background:linear-gradient(140deg,var(--royal),#4b1d8f);border-color:var(--royal);color:#fff}
+.po.on small{color:var(--mist)}
+.po.on .tk{background:#fff;border-color:#fff;color:var(--royal)}
+.rule{margin-top:10px;font-size:13.5px;color:var(--ink-4)}
+.sum{background:var(--deep);color:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column}
+.sum .yc{font-size:13px;color:var(--lilac);font-weight:700}
+.sum h3{color:#fff;font-family:var(--serif);font-size:26px;margin-top:4px}
+.sum .meta{font-size:14.5px;color:var(--mist);margin-top:4px}
+.sum .box{margin-top:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:18px;padding:18px}
+.sum .lbl{font-size:13.5px;color:var(--mist)}
+.sum .big{font-family:var(--serif);font-size:clamp(32px,4vw,40px);font-weight:800;line-height:1.2;margin-top:2px}
+.sum .big small{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--mist)}
+.sum .save{display:inline-block;margin-top:6px;border-radius:999px;background:rgba(31,122,77,.4);color:#d1fae5;font-size:13px;font-weight:700;padding:2px 10px}
+.sum .rows{margin-top:12px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;display:grid;gap:8px;font-size:14.5px}
+.sum .rows div{display:flex;justify-content:space-between;gap:12px;color:var(--mist)}
+.sum .rows b{color:#fff}
+.sum .rows .tot{border-top:1px dashed rgba(255,255,255,.2);padding-top:8px;color:#fff;font-weight:700}
+.sum .btn{width:100%;margin-top:12px}
+.sum .btn:first-of-type{margin-top:18px}
+.btn-ivory{background:#fbf7ee;color:var(--deep)}
+.btn-ivory:hover{background:#fff}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:#fff}
+.sum .ask{margin-top:14px;text-align:center;font-size:14.5px;color:var(--mist);text-underline-offset:4px}
+.sum .ask:hover{color:#fff}
+.grp{margin-top:18px;display:grid;grid-template-columns:auto 1fr auto;gap:16px 20px;align-items:center;background:#fff;border:1px dashed var(--mist);border-radius:20px;padding:20px 24px}
+.grp .gi{width:46px;height:46px;border-radius:14px;background:var(--soft);color:var(--royal);display:grid;place-items:center}
+.grp b{font-size:17px}
+.grp p{margin-top:4px;font-size:15px;color:var(--ink-3)}
+.grp .ga{display:flex;flex-direction:column;align-items:center;gap:8px}
+@media (max-width:960px){.cfg{grid-template-columns:1fr}.grp{grid-template-columns:auto 1fr}.grp .ga{grid-column:1/-1;flex-direction:row;justify-content:flex-start}}
+@media (max-width:720px){
+  .cfg{padding:18px;border-radius:22px;gap:20px;margin-top:28px}
+  .row{display:grid;grid-template-columns:repeat(2,1fr)}
+  .row .po{min-width:0}
+  .row.fam{grid-template-columns:1fr}
+  .row.fam .po{flex-direction:row;justify-content:flex-start;gap:10px;text-align:left;flex-wrap:wrap}
+  .hintr{margin-left:0;width:100%}
+  .sum{padding:20px}
+  .grp{grid-template-columns:1fr;padding:18px}
+  .grp .ga{flex-direction:column;align-items:stretch}
+  .grp .ga .btn{width:100%}
+  .grp .ga .link{text-align:center}
+}
+
 /* 13 faq */
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:700;font-size:17px;min-height:44px}
@@ -570,6 +635,53 @@ footer{padding:32px 0 120px;font-size:14px;color:var(--ink-4);text-align:center}
   <p class="wa-line">ফর্ম পূরণ করতে না চাইলে সরাসরি WhatsApp করুন: <a class="wa-pill" href="https://wa.me/8801577301161"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>01577301161</a></p>
 </section>
 
+<!-- 12b PRICING (owner, 20 December 2026) -->
+<section class="plans-s" id="fees">
+  <div class="wrap">
+    <p class="eyebrow">ফি ও ভর্তি</p>
+    <h2 data-reveal>আপনার প্যাকেজ বেছে নিন</h2>
+    <p class="lead" style="margin-top:12px" data-reveal>সপ্তাহে কয় দিন আর কত মিনিট, বেছে নিন। পাশেই দেখুন ঠিক কত লাগবে।</p>
+    <div class="cfg" data-reveal>
+      <div class="steps-c">
+        <div class="kind-row"><span class="kind-pill"><i class="tk on" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg></i>১:১ ব্যক্তিগত ক্লাস · কুরআন শিক্ষা</span></div>
+        <div class="st"><div class="sh"><span class="n">১</span><h3>সপ্তাহে কয় দিন</h3><span class="hintr">দাম ১ জনের, প্রতি মাসে</span></div>
+          <div class="row"><button type="button" class="po" data-g="d" data-v="2" aria-pressed="0"><b>২ দিন</b><i class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg></i></button><button type="button" class="po on" data-g="d" data-v="3" aria-pressed="1"><b>৩ দিন</b><i class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg></i></button><button type="button" class="po" data-g="d" data-v="4" aria-pressed="0"><b>৪ দিন</b><i class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg></i></button><button type="button" class="po" data-g="d" data-v="5" aria-pressed="0"><b>৫ দিন</b><i class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg></i></button></div></div>
+        <div class="st"><div class="sh"><span class="n">২</span><h3>প্রতিটি ক্লাসের সময়</h3></div>
+          <div class="row"><button type="button" class="po" data-g="m" data-v="30" aria-pressed="0"><b>৩০ মিনিট</b><i class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg></i></button><button type="button" class="po on" data-g="m" data-v="45" aria-pressed="1"><b>৪৫ মিনিট</b><i class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg></i></button><button type="button" class="po" data-g="m" data-v="60" aria-pressed="0"><b>৬০ মিনিট</b><i class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg></i></button></div></div>
+        <div class="st"><div class="sh"><span class="n">৩</span><h3>পরিবারের সদস্য</h3><span class="hintr">সবার জন্য একই প্ল্যান</span></div>
+          <div class="row fam"><button type="button" class="po on" data-g="f" data-v="1" aria-pressed="1"><b>১ জন</b><i class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg></i></button><button type="button" class="po" data-g="f" data-v="2" aria-pressed="0"><b>২ জন বা বেশি</b><small data-sub="2">২য় জন থেকে প্রত্যেকে −১০% ছাড়</small><i class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg></i></button></div>
+          <p class="rule">যিনি প্রথম ভর্তি হন তিনি পূর্ণ মাসিক ফি দেন; ২য় জন থেকে প্রত্যেক সদস্যের মাসিক ফিতে ১০% ছাড়।</p></div>
+      </div>
+      <aside class="sum" aria-live="polite">
+        <p class="yc">আপনার বাছাই</p>
+        <h3>কুরআন শিক্ষা · ১:১</h3>
+        <p class="meta" id="pMeta"></p>
+        <div class="box">
+          <div class="lbl" id="pLbl">মাসিক ফি</div>
+          <p class="big"><span id="pFee"></span> <small>/ মাস</small></p>
+          <span class="save" id="pSave" hidden></span>
+          <div class="rows">
+            <div><span>প্রতি ক্লাস প্রায়</span><b id="pPer"></b></div>
+            <div id="pMoreRow" hidden><span>আরও প্রত্যেক জন</span><b id="pMore"></b></div>
+            <div><span id="pAdmL">ভর্তি ফি (একবার)</span><b id="pAdm"></b></div>
+            <div class="tot"><span>প্রথম মাসে মোট</span><b id="pTot"></b></div>
+          </div>
+        </div>
+        <a class="btn btn-ivory" id="pEnrol" href="https://nurulqalam.com/bn/courses/modern-quran-learning">এই প্যাকেজে ভর্তি হোন</a>
+        <a class="btn btn-ghost" href="#trial">আগে ফ্রি ট্রায়াল নিন</a>
+        <a class="ask" id="pAsk" href="https://wa.me/8801577301161">এই প্ল্যান নিয়ে WhatsApp-এ জানুন</a>
+      </aside>
+    </div>
+    <div class="grp" data-reveal>
+      <div class="gi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5M15 20c.4-2.6 1.8-4 4-4s3.4 1.4 4 4"/></svg></div>
+      <div class="gt"><b>ছোট গ্রুপে (১:৬) পড়তে চান?</b>
+        <p>একজন শিক্ষক, সর্বোচ্চ ছয়জন শিক্ষার্থী, সপ্তাহে ৩ দিন। মাসিক ফি <strong>১,০০০৳</strong>, ভর্তি ফি ৫০০৳ (একবার)। গ্রুপে ভর্তি এই পাতা থেকে হয় না: কোর্স পাতা থেকে খোলা ব্যাচ বেছে ভর্তি হোন, অথবা WhatsApp-এ জানালে আমরা ব্যাচ ঠিক করে দেব।</p></div>
+      <div class="ga"><a class="btn btn-wa" href="https://nurulqalam.com/bn/courses/modern-quran-learning">গ্রুপের ব্যাচ দেখুন</a><a class="link" href="https://wa.me/8801577301161">WhatsApp-এ জানুন</a></div>
+    </div>
+    <span class="note">ডেমো নোট: সব দাম লাইভ /pricing পাতার "কুরআন শিক্ষা · ১:১" তালিকা থেকে (BDT)। আসল পাতায় ডাটাবেস থেকে আসবে, বিদেশ থেকে USD, পরিবারের ছাড় Admin → Family discount থেকে। "ভর্তি হোন" বোতাম আসল পাতায় সরাসরি বাছাই করা প্যাকেজের ভর্তি ফর্মে যাবে।</span>
+  </div>
+</section>
+
 <!-- 13 FAQ -->
 <section class="faq">
   <div class="narrow">
@@ -583,7 +695,7 @@ footer{padding:32px 0 120px;font-size:14px;color:var(--ink-4);text-align:center}
       <details><summary>আমরা বিদেশে থাকি। সময় মিলবে?</summary><div class="a">হ্যাঁ। আপনার দেশের সময় দেখে সুবিধামতো সময়ে ক্লাস ঠিক করা হয়। লন্ডন, নিউইয়র্ক, জেদ্দা, সিঙ্গাপুরসহ নানা শহর থেকে শিক্ষার্থীরা নিয়মিত পড়ছেন।</div></details>
       <details><summary>আমি বা আমার মেয়ে কি শিক্ষিকার কাছে পড়তে পারব?</summary><div class="a">হ্যাঁ। মহিলা ও মেয়েরা শিক্ষিকার কাছে পড়তে পারেন, পরিপূর্ণ পর্দার সাথে। এর জন্য কোনো বাড়তি ফি নেই।</div></details>
       <details><summary>পুরো কোর্স শেষ হতে কতদিন লাগে?</summary><div class="a">নির্ধারিত মেয়াদ ৮ মাস (১২টি মডিউল, ৪৮টি লাইভ ক্লাস)। কেউ কেউ প্রায় ৬ মাসে শেষ করে, আবার কারও একটু বেশি সময় লাগে।</div></details>
-      <details><summary>ফি কত, আর কীভাবে দেব?</summary><div class="a">১:১ ক্লাসের মাসিক ফি ১,৫০০৳ থেকে, আর ভর্তি ফি ১,০০০৳ (একবার)। সপ্তাহে কত দিন আর কত মিনিট, সেই অনুযায়ী সব প্যাকেজ <a class="link" href="https://nurulqalam.com/bn/pricing">ফি পাতায়</a> দেখুন। পেমেন্ট এই ওয়েবসাইটেই করা যায়: বাংলাদেশ থেকে টাকায়, বিদেশ থেকে USD-তে। প্রথম ক্লাসটি বিনামূল্যে।<span class="note">ডেমো নোট: ফি লাইভ কোর্স পাতা থেকে (BDT)। আসল পাতায় ডাটাবেস থেকে আসবে, বিদেশ থেকে USD দেখাবে।</span></div></details>
+      <details><summary>ফি কত, আর কীভাবে দেব?</summary><div class="a">১:১ ক্লাসের মাসিক ফি ১,৫০০৳ থেকে, আর ভর্তি ফি ১,০০০৳ (একবার)। সপ্তাহে কত দিন আর কত মিনিট, সেই অনুযায়ী ঠিক কত লাগবে <a class="link" href="#fees">উপরের প্যাকেজ অংশে</a> দেখুন। পেমেন্ট এই ওয়েবসাইটেই করা যায়: বাংলাদেশ থেকে টাকায়, বিদেশ থেকে USD-তে। প্রথম ক্লাসটি বিনামূল্যে।</div></details>
       <details><summary>ক্লাস মিস হলে কী হবে?</summary><div class="a">অন্তত ২৪ ঘণ্টা আগে জানালে শিক্ষকের সময় অনুযায়ী মেকআপ ক্লাস নেওয়া যায় (১:১ ক্লাসে মাসে সাধারণত ১টি)। শিক্ষক বা একাডেমির কারণে ক্লাস না হলে আপনার ক্লাস নষ্ট হবে না, মেকআপ বা বিকল্প ব্যবস্থা দেওয়া হবে। অসুস্থতা বা জরুরি অবস্থায় বিষয়টি মানবিকভাবে দেখা হয়। বিস্তারিত: <a class="link" href="https://nurulqalam.com/bn/payment-policy">পেমেন্ট ও রিফান্ড নীতি</a> (ধারা ১২–১৫)।</div></details>
       <details><summary>মাঝপথে বন্ধ করতে চাইলে?</summary><div class="a">পরের মাস থেকে বন্ধ করতে চাইলে চলতি মাসের ২৫ তারিখের মধ্যে লিখিতভাবে জানান, তাহলে পরের মাসের ফি লাগবে না। নতুন মাস শুরু হওয়ার পর জানালে সেই মাসের ফি সাধারণত ফেরত হয় না, তবে মাসের বাকি ক্লাসগুলো করতে পারবেন। বিস্তারিত: <a class="link" href="https://nurulqalam.com/bn/payment-policy">পেমেন্ট ও রিফান্ড নীতি</a> (ধারা ১০–১১)।<span class="note">ডেমো নোট: নীতির পাতার ধারা ১০–১৫ থেকে সংক্ষেপ, নতুন কোনো নিয়ম নয়। আসল পাতায় নীতি বদলালে এই উত্তরও মিলিয়ে নিতে হবে।</span></div></details>
     </div>
@@ -636,6 +748,26 @@ document.querySelectorAll('input[name=lvl],input[name=age]').forEach(i=>i.addEve
 
 // video placeholder
 document.getElementById("video").addEventListener("click",e=>e.currentTarget.classList.toggle("on"));
+// pricing configurator (prices from live /pricing, BDT)
+const PR={30:{2:1500,3:2100,4:2700,5:3200},45:{2:2000,3:2800,4:3600,5:4300},60:{2:3000,3:4200,4:5400,5:6400}};
+const ADM=1000,FAM=10;const sel={d:3,m:45,f:1};
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const tk=n=>bn(Math.round(n).toLocaleString("en-IN"))+"৳";
+const tk2=n=>bn((Math.round(n*100)/100).toLocaleString("en-IN",{maximumFractionDigits:2}))+"৳";
+function price(){const fee=PR[sel.m][sel.d],cls=sel.d*4,fam=sel.f>1,more=fee*(100-FAM)/100,net=fam?fee+more:fee,adm=fam?ADM*2:ADM;
+  document.getElementById("pMeta").textContent="সপ্তাহে "+bn(sel.d)+" দিন · "+bn(sel.m)+" মিনিট · মাসে "+bn(cls)+"টি ক্লাস";
+  document.getElementById("pLbl").textContent=fam?"মোট মাসিক ফি · "+bn(2)+" জন":"মাসিক ফি";
+  document.getElementById("pFee").textContent=tk(net);
+  const sv=document.getElementById("pSave");sv.hidden=!fam;sv.textContent="প্রতি মাসে "+tk(fee-more)+" সাশ্রয়";
+  document.getElementById("pPer").textContent=tk2(net/((fam?2:1)*cls));
+  document.getElementById("pMoreRow").hidden=!fam;document.getElementById("pMore").textContent="+"+tk(more)+" / মাস";
+  document.getElementById("pAdmL").textContent=fam?"ভর্তি ফি (একবার, "+bn(2)+" জন)":"ভর্তি ফি (একবার)";
+  document.getElementById("pAdm").textContent=tk(adm);document.getElementById("pTot").textContent=tk(net+adm);
+  document.querySelectorAll('.po[data-g=d]').forEach(b=>{let s=b.querySelector("small");if(!s){s=document.createElement("small");b.insertBefore(s,b.querySelector(".tk"))}s.textContent=tk(PR[sel.m][b.dataset.v])});
+  document.getElementById("pAsk").href="https://wa.me/8801577301161?text="+encodeURIComponent("আসসালামু আলাইকুম। কুরআন শিক্ষা কোর্সে ১:১ ক্লাস, সপ্তাহে "+bn(sel.d)+" দিন, "+bn(sel.m)+" মিনিট প্যাকেজ নিয়ে জানতে চাই।");}
+document.querySelectorAll(".po").forEach(b=>b.addEventListener("click",()=>{const g=b.dataset.g;sel[g]=+b.dataset.v;
+  document.querySelectorAll('.po[data-g='+g+']').forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});price()}));
+price();
 // quick trial form (demo)
 const qf=document.getElementById("trialForm"),$=id=>document.getElementById(id);
 const TXT={other:{name:"সন্তানের নাম",phone:"অভিভাবকের হোয়াটসঅ্যাপ নম্বর",ok:'আমি অভিভাবক হিসেবে ফর্মটি পূরণ করছি এবং <a href="https://nurulqalam.com/bn/terms">ব্যবহারের শর্ত</a> ও <a href="https://nurulqalam.com/bn/privacy">গোপনীয়তা নীতি</a> মেনে নিচ্ছি।'},
