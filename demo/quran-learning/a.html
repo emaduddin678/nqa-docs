@@ -235,6 +235,12 @@ body.clean .note{display:none}
   .how .card .clocks{grid-column:1/-1;margin-top:12px}
 }
 
+.parents{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;background:var(--soft);border-radius:var(--r-lg);padding:18px 24px;color:var(--ink-2);font-size:15.5px}
+.parents b{font-family:var(--serif);color:var(--royal);font-size:17px}
+.parents span{display:flex;gap:8px;align-items:flex-start}
+.parents svg{flex:none;margin-top:5px;color:var(--ok)}
+@media (max-width:720px){.parents{flex-direction:column;align-items:flex-start;padding:16px 18px;font-size:15px;margin-top:12px}}
+
 /* 7 teachers */
 .teachers{background:var(--wash)}
 .tlist{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
@@ -476,7 +482,7 @@ footer{padding:32px 0 120px;font-size:14px;color:var(--ink-4);text-align:center}
       <div><b>স্কুলের পড়া</b><span>তাকে দুনিয়ার পথে এগিয়ে নেবে।</span></div>
       <div><b>দ্বীনের শিক্ষা</b><span>সেই পথে তার পাশে থাকবে, দুনিয়াতেও, আখিরাতেও।</span></div>
     </div>
-    <div class="note" style="margin-top:40px">ডেমো নোট: হাদিস আমরা লিখব না। আমাদের আলেম/মুফতি টেক্সট ও রেফারেন্স দেবেন। যেমন: নেক সন্তানের দুআ (সদকায়ে জারিয়া) বা কুরআন শেখা ও শেখানোর ফজিলত। এই অংশের সব লাইন আলেমের যাচাই সাপেক্ষে। যাচাই করা টেক্সট না আসা পর্যন্ত আসল পাতায় এই বক্সটি দেখাবে না।
+    <div class="note" style="margin-top:40px">ডেমো নোট: হাদিস আমরা লিখব না। প্রতিষ্ঠাতা আলমগীর হোসাইন বারাকাতী টেক্সট ও রেফারেন্স দেবেন ও অনুমোদন করবেন। যেমন: নেক সন্তানের দুআ (সদকায়ে জারিয়া) বা কুরআন শেখা ও শেখানোর ফজিলত। এই অংশের সব ধর্মীয় লাইনও তাঁর অনুমোদনের পর প্রকাশ হবে। যাচাই করা টেক্সট না আসা পর্যন্ত আসল পাতায় এই বক্সটি দেখাবে না।
     </div>
   </div>
 </section>
@@ -535,7 +541,11 @@ footer{padding:32px 0 120px;font-size:14px;color:var(--ink-4);text-align:center}
       <div class="card" data-reveal><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3>সপ্তাহে ২–৫ দিন</h3><p>প্রতি ক্লাস ৩০, ৪৫ বা ৬০ মিনিট। ছোটদের জন্য ৩০ মিনিটে শুরু করা যায়।</p></div>
       <div class="card" data-reveal><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div><h3>বই ও পোর্টাল সাথে</h3><p>কায়দা/ওয়ার্কশিট, ডিজিটাল স্টাডি PDF আর স্টুডেন্ট পোর্টাল ভর্তির সাথেই।</p></div>
     </div>
-    <span class="note">ডেমো নোট: "অভিভাবক ক্লাসে পাশে বসতে পারেন" আর "নিয়মিত অগ্রগতির খবর" লিখতে চাইলে আগে নিশ্চিত করুন, তাহলে একটি কার্ড যোগ হবে।</span>
+    <div class="parents" data-reveal>
+      <b>অভিভাবকদের জন্য</b>
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>চাইলে ক্লাসের সময় সন্তানের পাশে বসে বা দূর থেকে দেখতে পারেন</span>
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>প্রতি সপ্তাহে অগ্রগতির রিপোর্ট: কী শিখছে, কতটা এগোল</span>
+    </div>
   </div>
 </section>
 
@@ -556,7 +566,6 @@ footer{padding:32px 0 120px;font-size:14px;color:var(--ink-4);text-align:center}
       <img loading="lazy" src="https://nurulqalam.com/api/uploads/website/teachers/photo/alomgir-hossain-barakati-principal-nurul-qalam-a-6a18900b.jpg" alt="আলমগীর হোসাইন বারাকাতী">
       <div><b>আলমগীর হোসাইন বারাকাতী</b> · প্রতিষ্ঠাতা পরিচালক
         <p>মুফতি, দাওরায়ে হাদিস ও ইফতা। পুরো পাঠ্যক্রম তাঁর তত্ত্বাবধানে সাজানো।</p>
-        <span class="note">ডেমো নোট: "পাঠ্যক্রম তাঁর তত্ত্বাবধানে" কথাটি নিশ্চিত করুন। শিক্ষকদের তথ্য আসল পাতায় ডাটাবেস থেকে আসবে।</span>
       </div>
     </div>
   </div>
@@ -632,8 +641,7 @@ footer{padding:32px 0 120px;font-size:14px;color:var(--ink-4);text-align:center}
     <h2 data-reveal>তিনটি প্রশ্নে জেনে নিন কোথা থেকে শুরু</h2>
     <div class="box" data-reveal>
       <fieldset class="q"><legend>১. বয়স কত?</legend><div class="opts">
-        <label><input type="radio" name="age" value="a"><span>৪–৬ বছর</span></label>
-        <label><input type="radio" name="age" value="b"><span>৭–১২ বছর</span></label>
+        <label><input type="radio" name="age" value="b"><span>৬–১২ বছর</span></label>
         <label><input type="radio" name="age" value="c"><span>১৩–১৭ বছর</span></label>
         <label><input type="radio" name="age" value="d"><span>১৮ বা তার বেশি</span></label></div></fieldset>
       <fieldset class="q"><legend>২. এখন কতটা পড়তে পারে?</legend><div class="opts">
@@ -679,7 +687,7 @@ footer{padding:32px 0 120px;font-size:14px;color:var(--ink-4);text-align:center}
       <button class="btn btn-primary" type="submit">ট্রায়াল ক্লাসের অনুরোধ পাঠান</button>
       <p class="small">২৪ ঘণ্টার মধ্যে WhatsApp-এ যোগাযোগ করা হবে।</p>
       <p class="ok" id="ok" role="status">ডেমো: আসল পাতায় এখানে অনুরোধ জমা হবে।</p>
-      <span class="note">ডেমো নোট: আসল পাতায় বিদ্যমান TrialForm বসবে (ইমেইল, লিঙ্গ, পছন্দের সময়, শর্তসহ)। "২৪ ঘণ্টার মধ্যে" কথাটি নিশ্চিত করুন, না হলে বাদ।</span>
+      <span class="note">ডেমো নোট: আসল পাতায় বিদ্যমান TrialForm বসবে (ইমেইল, লিঙ্গ, পছন্দের সময়, শর্তসহ)।</span>
     </form>
   </div>
 </section>
@@ -692,13 +700,14 @@ footer{padding:32px 0 120px;font-size:14px;color:var(--ink-4);text-align:center}
     <div class="list">
       <details><summary>একদম আরবি হরফ চিনি না (বা আমার সন্তান চেনে না)। পারব?</summary><div class="a">হ্যাঁ। কোর্সটি একদম শুরু থেকে, আরবি বর্ণমালার প্রথম হরফ চেনা দিয়ে শুরু হয়। তারপর ধাপে ধাপে কুরআন দেখে পড়া পর্যন্ত।</div></details>
       <details><summary>বয়স অনেক হয়ে গেছে। এখন কি শেখা সম্ভব?</summary><div class="a">হ্যাঁ। আমাদের অনেক প্রাপ্তবয়স্ক শিক্ষার্থী একদম শুরু থেকে শিখছেন, যুক্তরাষ্ট্র, যুক্তরাজ্যসহ নানা দেশ থেকে। একান্ত ক্লাসে আপনি নিজের গতিতে এগোবেন, কারও সাথে তুলনা নেই।</div></details>
-      <details><summary>কত বছর বয়স থেকে শুরু করা যায়?</summary><div class="a">ফ্রি ট্রায়াল ক্লাসে শিক্ষক আপনার সন্তানকে দেখে বলে দেবেন সে এখন শুরু করার জন্য প্রস্তুত কিনা।<span class="note">ডেমো নোট: সর্বনিম্ন বয়স (যেমন ৪ বা ৫ বছর) ঠিক করে দিলে এখানে বসবে।</span></div></details>
+      <details><summary>কত বছর বয়স থেকে শুরু করা যায়?</summary><div class="a">৬ বছর বয়স থেকে ভর্তি নেওয়া হয়। বড়দের জন্য কোনো বয়সসীমা নেই।</div></details>
       <details><summary>ছোট বাচ্চা কি এতক্ষণ মন দিয়ে বসবে?</summary><div class="a">ছোটদের জন্য ৩০ মিনিটের ক্লাস দিয়ে শুরু করা যায়। একান্ত ক্লাসে শিক্ষক আপনার সন্তানের গতিতে, চাপ না দিয়ে পড়ান।</div></details>
-      <details><summary>আমরা বিদেশে থাকি। সময় মিলবে?</summary><div class="a">হ্যাঁ। আপনার দেশের সময় দেখে সুবিধামতো সময়ে ক্লাস ঠিক করা হয়। লন্ডন, দুবাই, নিউইয়র্ক থেকে শিক্ষার্থীরা নিয়মিত পড়ছে।</div></details>
+      <details><summary>আমরা বিদেশে থাকি। সময় মিলবে?</summary><div class="a">হ্যাঁ। আপনার দেশের সময় দেখে সুবিধামতো সময়ে ক্লাস ঠিক করা হয়। লন্ডন, নিউইয়র্ক, জেদ্দা, সিঙ্গাপুরসহ নানা শহর থেকে শিক্ষার্থীরা নিয়মিত পড়ছেন।</div></details>
       <details><summary>আমি বা আমার মেয়ে কি শিক্ষিকার কাছে পড়তে পারব?</summary><div class="a">হ্যাঁ। মহিলা ও মেয়েরা শিক্ষিকার কাছে পড়তে পারেন, পরিপূর্ণ পর্দার সাথে। এর জন্য কোনো বাড়তি ফি নেই।</div></details>
       <details><summary>পুরো কোর্স শেষ হতে কতদিন লাগে?</summary><div class="a">নির্ধারিত মেয়াদ ৮ মাস (১২টি মডিউল, ৪৮টি লাইভ ক্লাস)। কেউ কেউ প্রায় ৬ মাসে শেষ করে, আবার কারও একটু বেশি সময় লাগে।</div></details>
       <details><summary>ফি কীভাবে দেব?</summary><div class="a">ভর্তি ফর্ম জমা দেওয়ার পর এই ওয়েবসাইটেই পেমেন্ট করা যায়। বাংলাদেশ থেকে টাকায়, বিদেশ থেকে USD-তে।</div></details>
-      <details><summary>ক্লাস মিস হলে বা মাঝপথে বন্ধ করতে চাইলে?</summary><div class="a"><span class="note" style="margin-top:0">ডেমো নোট: নিয়মটি (মেকআপ ক্লাস, বন্ধ করার নিয়ম) জানালে উত্তর বসবে। পেমেন্ট নীতির পাতার সাথে মিলিয়ে লিখব।</span></div></details>
+      <details><summary>ক্লাস মিস হলে কী হবে?</summary><div class="a">অন্তত ২৪ ঘণ্টা আগে জানালে শিক্ষকের সময় অনুযায়ী মেকআপ ক্লাস নেওয়া যায় (১:১ ক্লাসে মাসে সাধারণত ১টি)। শিক্ষক বা একাডেমির কারণে ক্লাস না হলে আপনার ক্লাস নষ্ট হবে না, মেকআপ বা বিকল্প ব্যবস্থা দেওয়া হবে। অসুস্থতা বা জরুরি অবস্থায় বিষয়টি মানবিকভাবে দেখা হয়। বিস্তারিত: <a class="link" href="https://nurulqalam.com/bn/payment-policy">পেমেন্ট ও রিফান্ড নীতি</a> (ধারা ১২–১৫)।</div></details>
+      <details><summary>মাঝপথে বন্ধ করতে চাইলে?</summary><div class="a">পরের মাস থেকে বন্ধ করতে চাইলে চলতি মাসের ২৫ তারিখের মধ্যে লিখিতভাবে জানান, তাহলে পরের মাসের ফি লাগবে না। নতুন মাস শুরু হওয়ার পর জানালে সেই মাসের ফি সাধারণত ফেরত হয় না, তবে মাসের বাকি ক্লাসগুলো করতে পারবেন। বিস্তারিত: <a class="link" href="https://nurulqalam.com/bn/payment-policy">পেমেন্ট ও রিফান্ড নীতি</a> (ধারা ১০–১১)।<span class="note">ডেমো নোট: নীতির পাতার ধারা ১০–১৫ থেকে সংক্ষেপ, নতুন কোনো নিয়ম নয়। আসল পাতায় নীতি বদলালে এই উত্তরও মিলিয়ে নিতে হবে।</span></div></details>
     </div>
   </div>
 </section>
