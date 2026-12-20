@@ -556,6 +556,41 @@ form.f{background:rgba(255,255,255,.06);border-color:rgba(227,197,126,.25)}
 footer{background:var(--plum);color:#bfb2d6}
 /* sticky */
 .sticky{background:rgba(251,247,238,.96);border-top-color:var(--line)}
+
+/* journey: progress line + stage outcome (20 Dec 2026) */
+.path::after{content:"";position:absolute;top:53px;left:12%;right:12%;height:4px;border-radius:4px;background:linear-gradient(90deg,#d9c6f5,var(--cta));transform-origin:left center;pointer-events:none}
+.path .g{transition:border-color .4s ease,background-color .4s ease,color .4s ease,box-shadow .4s ease}
+.path li .g{border-color:var(--cta);box-shadow:0 0 0 6px rgba(86,44,128,.08)}
+.path .out{margin:14px auto 0;max-width:240px;padding:8px 12px;border-radius:12px;background:rgba(86,44,128,.06);font-size:14px;font-weight:600;line-height:1.55;color:var(--royal);text-align:center}
+.path .out svg{display:inline;vertical-align:-3px;margin-right:4px;color:var(--cta)}
+@media (max-width:860px){
+  .path::after{top:20px;bottom:20px;left:52px;right:auto;width:4px;height:auto;background:linear-gradient(180deg,#d9c6f5,var(--cta));transform-origin:center top}
+  .path .g{grid-row:span 4}
+  .path .out{margin:8px 0 0;max-width:none;text-align:left}
+  .path li:last-child::before{content:"";position:absolute;left:46px;top:108px;bottom:-24px;width:16px;background:#fff;z-index:1}
+}
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .path::after{left:34px}
+  .path li:last-child::before{left:28px;top:72px}
+  .path .out{font-size:13.5px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .path[data-reveal]{opacity:1;transform:none}
+  .path::after{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+  .js .path:not(.in)::after{transform:scaleX(0)}
+  .js .path li:not(.in) .g{border-color:var(--line);box-shadow:none}
+  .js .path li:last-child:not(.in) .g{background:var(--paper);color:var(--royal)}
+  @media (min-width:861px){
+    .path li:nth-child(2),.path li:nth-child(2) .g{transition-delay:.3s}
+    .path li:nth-child(3),.path li:nth-child(3) .g{transition-delay:.6s}
+    .path li:nth-child(4),.path li:nth-child(4) .g{transition-delay:.9s}
+  }
+  @media (max-width:860px){
+    .path::after{transition-duration:1.8s}
+    .js .path:not(.in)::after{transform:scaleY(0)}
+  }
+}
 </style>
 </head>
 <body>
@@ -650,17 +685,16 @@ footer{background:var(--plum);color:#bfb2d6}
       </div>
       <div class="stats" data-reveal>
         <div><b>১২টি</b><span>মডিউল</span></div>
-        <div><b>৪৮টি</b><span>লাইভ ক্লাস</span></div>
-        <div><b>~৮ মাস</b><span>নিজের গতিতে</span></div>
+        <div><b>৪–৮ মাস</b><span>আনুমানিক সময়</span></div>
       </div>
     </div>
-    <ol class="path">
-      <li data-reveal><div class="g">ا ب</div><small>মডিউল ১–৩</small><h3>হরফ চেনা</h3><p>২৯টি আরবি হরফ, সঠিক মাখরাজে উচ্চারণ, যুক্ত হরফের আকৃতি।</p></li>
-      <li data-reveal><div class="g">بَ</div><small>মডিউল ৪–৮</small><h3>পড়তে শেখা</h3><p>যবর-যের-পেশ, মাদ্দ, তানবীন, সাকিন, তাশদীদ। শব্দ থেকে বাক্য।</p></li>
-      <li data-reveal><div class="g">نْ</div><small>মডিউল ৯–১১</small><h3>তাজবিদের নিয়ম</h3><p>নূন ও মীম সাকিন, গুন্নাহ্, দীর্ঘ মাদ্দ, কোথায় থামতে হয়।</p></li>
-      <li data-reveal><div class="g"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></div><small>মডিউল ১২</small><h3>নিজে কুরআন পড়া</h3><p>সূরা ফাতিহা ও ১১টি ছোট সূরা মুসহাফ দেখে শুদ্ধভাবে।</p></li>
+    <ol class="path" data-reveal>
+      <li data-reveal><div class="g">ا ب</div><small>মডিউল ১–৩</small><h3>হরফ চেনা</h3><p>২৯টি আরবি হরফ, সঠিক মাখরাজে উচ্চারণ, যুক্ত হরফের আকৃতি।</p><p class="out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>সব হরফ দেখে চিনবেন, শুদ্ধ উচ্চারণে বলবেন।</span></p></li>
+      <li data-reveal><div class="g">بَ</div><small>মডিউল ৪–৮</small><h3>পড়তে শেখা</h3><p>যবর-যের-পেশ, মাদ্দ, তানবীন, সাকিন, তাশদীদ। শব্দ থেকে বাক্য।</p><p class="out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>হরকতসহ শব্দ ও বাক্য নিজে পড়তে পারবেন।</span></p></li>
+      <li data-reveal><div class="g">نْ</div><small>মডিউল ৯–১১</small><h3>তাজবিদের নিয়ম</h3><p>নূন ও মীম সাকিন, গুন্নাহ্, দীর্ঘ মাদ্দ, কোথায় থামতে হয়।</p><p class="out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>তাজবিদের মূল নিয়ম মেনে পড়তে পারবেন।</span></p></li>
+      <li data-reveal><div class="g"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></div><small>মডিউল ১২</small><h3>নিজে কুরআন পড়া</h3><p>সূরা ফাতিহা ও ১১টি ছোট সূরা মুসহাফ দেখে শুদ্ধভাবে।</p><p class="out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>মুসহাফ খুলে নিজে কুরআন পড়তে পারবেন।</span></p></li>
     </ol>
-    <p class="foot" data-reveal>নূরানী কায়দাসহ পড়ানো হয়। কোনো কোনো শিক্ষার্থী প্রায় ৬ মাসে মূল পাঠ শেষ করে; শেখার গতি অনুযায়ী কারও ৮ মাস বা একটু বেশি লাগে। <a class="link" href="#">পুরো সিলেবাস দেখুন</a></p>
+    <p class="foot" data-reveal>আনুমানিক ৪–৮ মাস। ঠিক কত দিন লাগবে, তা নির্ভর করে শেখার গতি, সপ্তাহে কত দিন ক্লাস হয় আর বাসায় কতটা অনুশীলন হয় তার ওপর। নূরানী কায়দাসহ পড়ানো হয়। <a class="link" href="#">পুরো সিলেবাস দেখুন</a></p>
   </div>
 </section>
 
@@ -785,7 +819,7 @@ footer{background:var(--plum);color:#bfb2d6}
       <details><summary>ছোট বাচ্চা কি এতক্ষণ মন দিয়ে বসবে?</summary><div class="a">ছোটদের জন্য ৩০ মিনিটের ক্লাস দিয়ে শুরু করা যায়। একান্ত ক্লাসে শিক্ষক আপনার সন্তানের গতিতে, চাপ না দিয়ে পড়ান।</div></details>
       <details><summary>আমরা বিদেশে থাকি। সময় মিলবে?</summary><div class="a">হ্যাঁ। আপনার দেশের সময় দেখে সুবিধামতো সময়ে ক্লাস ঠিক করা হয়। লন্ডন, নিউইয়র্ক, জেদ্দা, সিঙ্গাপুরসহ নানা শহর থেকে শিক্ষার্থীরা নিয়মিত পড়ছেন।</div></details>
       <details><summary>আমি বা আমার মেয়ে কি শিক্ষিকার কাছে পড়তে পারব?</summary><div class="a">হ্যাঁ। মহিলা ও মেয়েরা শিক্ষিকার কাছে পড়তে পারেন, পরিপূর্ণ পর্দার সাথে। এর জন্য কোনো বাড়তি ফি নেই।</div></details>
-      <details><summary>পুরো কোর্স শেষ হতে কতদিন লাগে?</summary><div class="a">নির্ধারিত মেয়াদ ৮ মাস (১২টি মডিউল, ৪৮টি লাইভ ক্লাস)। কেউ কেউ প্রায় ৬ মাসে শেষ করে, আবার কারও একটু বেশি সময় লাগে।</div></details>
+      <details><summary>পুরো কোর্স শেষ হতে কতদিন লাগে?</summary><div class="a">সাধারণত ৪–৮ মাস লাগে, ১২টি মডিউলে। ঠিক কত দিন লাগবে, তা নির্ভর করে শিক্ষার্থীর শেখার গতি, সপ্তাহে কত দিন ক্লাস করছেন আর বাসায় কতটা অনুশীলন হচ্ছে তার ওপর।</div></details>
       <details><summary>ফি কত, আর কীভাবে দেব?</summary><div class="a">১:১ ক্লাসের মাসিক ফি ১,৫০০৳ থেকে, আর ভর্তি ফি ১,০০০৳ (একবার)। সপ্তাহে কত দিন আর কত মিনিট, সেই অনুযায়ী ঠিক কত লাগবে <a class="link" href="#fees">উপরের প্যাকেজ অংশে</a> দেখুন। পেমেন্ট এই ওয়েবসাইটেই করা যায়: বাংলাদেশ থেকে টাকায়, বিদেশ থেকে USD-তে। প্রথম ক্লাসটি বিনামূল্যে।</div></details>
       <details><summary>ক্লাস মিস হলে কী হবে?</summary><div class="a">অন্তত ২৪ ঘণ্টা আগে জানালে শিক্ষকের সময় অনুযায়ী মেকআপ ক্লাস নেওয়া যায় (১:১ ক্লাসে মাসে সাধারণত ১টি)। শিক্ষক বা একাডেমির কারণে ক্লাস না হলে আপনার ক্লাস নষ্ট হবে না, মেকআপ বা বিকল্প ব্যবস্থা দেওয়া হবে। অসুস্থতা বা জরুরি অবস্থায় বিষয়টি মানবিকভাবে দেখা হয়। বিস্তারিত: <a class="link" href="https://nurulqalam.com/bn/payment-policy">পেমেন্ট ও রিফান্ড নীতি</a> (ধারা ১২–১৫)।</div></details>
       <details><summary>মাঝপথে বন্ধ করতে চাইলে?</summary><div class="a">পরের মাস থেকে বন্ধ করতে চাইলে চলতি মাসের ২৫ তারিখের মধ্যে লিখিতভাবে জানান, তাহলে পরের মাসের ফি লাগবে না। নতুন মাস শুরু হওয়ার পর জানালে সেই মাসের ফি সাধারণত ফেরত হয় না, তবে মাসের বাকি ক্লাসগুলো করতে পারবেন। বিস্তারিত: <a class="link" href="https://nurulqalam.com/bn/payment-policy">পেমেন্ট ও রিফান্ড নীতি</a> (ধারা ১০–১১)।<span class="note">ডেমো নোট: নীতির পাতার ধারা ১০–১৫ থেকে সংক্ষেপ, নতুন কোনো নিয়ম নয়। আসল পাতায় নীতি বদলালে এই উত্তরও মিলিয়ে নিতে হবে।</span></div></details>
