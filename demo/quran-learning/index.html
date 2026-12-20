@@ -40,7 +40,7 @@ p{margin:0}
 .eyebrow{font-size:14px;font-weight:700;color:var(--cta);letter-spacing:.02em;margin-bottom:14px}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:700 17px/1 var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .15s var(--ease),background-color .2s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 28px;border-radius:999px;font:700 17px/1.35 var(--sans);text-align:center;text-decoration:none;border:0;cursor:pointer;transition:transform .15s var(--ease),background-color .2s var(--ease)}
 .btn:active{transform:scale(.96)}
 .btn-primary{background:var(--cta);color:#fff;box-shadow:0 8px 20px -10px rgba(100,36,209,.7)}
 .btn-primary:hover{background:var(--cta-h)}
@@ -64,7 +64,11 @@ body.clean .note{display:none}
 .top img{height:44px;width:auto}
 .top nav{display:flex;gap:22px;font-size:15px;color:var(--ink-3)}
 .top nav a{text-decoration:none}.top nav a.on{color:var(--royal);font-weight:700;box-shadow:inset 0 -2px var(--royal)}
-@media (max-width:860px){.top nav{display:none}}
+.top .mob{display:none;align-items:center;gap:8px}
+.top .mob .btn{min-height:44px;padding:0 16px;font-size:14.5px;white-space:nowrap}
+@media (max-width:360px){.top img{height:32px}.top .mob .btn{padding:0 12px;font-size:14px}.top .mob{gap:6px}}
+.menu{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink);cursor:pointer}
+@media (max-width:860px){.top nav{display:none}.top .mob{display:flex}.top .wrap{height:64px}.top img{height:38px}}
 
 /* 1 hero */
 .hero{padding:72px 0 88px;background:
@@ -84,7 +88,23 @@ body.clean .note{display:none}
 .alif .cap b{display:block;font-family:var(--serif);font-size:22px;font-weight:700}
 .alif .cap span{font-size:14px;color:var(--mist)}
 .alif .row{position:absolute;top:34px;left:0;right:0;display:flex;justify-content:center;gap:18px;font-family:var(--ar);font-size:26px;color:rgba(220,204,234,.45);direction:rtl}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:40px}.alif{aspect-ratio:16/11;max-height:320px}.alif .glyph{font-size:150px}}
+@media (max-width:860px){
+  .hero{padding:40px 0 72px}
+  .hero .wrap{grid-template-columns:1fr;gap:32px}
+  .alif{aspect-ratio:auto;display:grid;grid-template-columns:96px 1fr;align-items:center;gap:18px;padding:22px 24px;place-items:initial;border-radius:22px}
+  .alif::before{inset:8px;border-radius:16px}
+  .alif .glyph{font-size:96px;transform:none;text-align:center;line-height:1.1}
+  .alif .cap{position:static;text-align:left}
+  .alif .cap b{font-size:20px}
+  .alif .row{display:none}
+}
+@media (max-width:720px){
+  .hero h1{font-size:clamp(30px,8.4vw,38px);line-height:1.3}
+  .hero .lead{margin-top:16px}
+  .hero .actions{margin-top:24px;flex-direction:column;align-items:stretch;gap:14px}
+  .hero .actions .link{text-align:center;padding:6px 0}
+  .facts{flex-direction:column;gap:8px;margin-top:22px}
+}
 
 /* proof strip */
 .proof{padding:0;margin-top:-40px;position:relative;z-index:2}
@@ -93,12 +113,13 @@ body.clean .note{display:none}
 .proof p{font-size:clamp(17px,2vw,20px);line-height:1.75;color:var(--ink)}
 .proof cite{display:block;margin-top:14px;font-style:normal;font-size:15px;color:var(--ink-4)}
 .proof cite b{color:var(--ink-2)}
-@media (max-width:720px){.proof blockquote{grid-template-columns:1fr;padding:24px}.proof .mark{font-size:52px}}
+@media (max-width:720px){.proof{margin-top:-36px}.proof blockquote{grid-template-columns:1fr;gap:0;padding:22px 22px 24px}.proof .mark{font-size:48px;height:26px;line-height:1}.proof p{font-size:16.5px}}
 
 /* 2 worries */
 .worries ul{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:14px}
 .worries li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 24px 20px 64px;position:relative;font-size:18px;color:var(--ink-2)}
 .worries li::before{content:"“";position:absolute;left:22px;top:10px;font-family:var(--serif);font-size:44px;color:var(--lilac)}
+@media (max-width:720px){.worries ul{margin-top:28px;gap:10px}.worries li{font-size:16px;padding:16px 18px 16px 48px}.worries li::before{left:16px;top:6px;font-size:36px}}
 .worries .after{margin-top:36px;font-family:var(--serif);font-size:clamp(20px,2.4vw,24px);font-weight:700;color:var(--royal);line-height:1.6}
 
 /* 3 heart — the night section */
@@ -115,7 +136,7 @@ body.clean .note{display:none}
 .night .pair span{color:#b9a6d3;font-size:16px}
 .night .hadith{margin-top:40px;border:1.5px dashed rgba(199,168,255,.5);border-radius:var(--r);padding:20px 24px;color:var(--mist);font-size:15px}
 .night .note{background:#2a1046;color:#ffd0d0;border-color:#a35a7a}
-@media (max-width:720px){.night .pair{grid-template-columns:1fr}}
+@media (max-width:720px){.night .pair{grid-template-columns:1fr;gap:12px;margin-top:32px}.night .pair div{padding:18px 20px}.night p{font-size:17px;line-height:1.9}.night .big{margin-top:32px;padding-left:16px}}
 
 /* 4 now */
 .now .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -123,7 +144,7 @@ body.clean .note{display:none}
 .now .quote p{font-size:18px;color:var(--ink-2)}
 .now .quote cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--ink-4)}
 .now .direct{margin-top:22px;font-weight:700;color:var(--ink)}
-@media (max-width:860px){.now .wrap{grid-template-columns:1fr;gap:32px}}
+@media (max-width:860px){.now .wrap{grid-template-columns:1fr;gap:28px}.now .quote{padding:24px}.now .quote p{font-size:16.5px}}
 
 /* 5 journey — signature */
 .journey{background:#fff;border-block:1px solid var(--line)}
@@ -147,6 +168,21 @@ body.clean .note{display:none}
   .path .g{grid-row:span 3;margin:0}
   .path small{margin-top:10px}
 }
+@media (max-width:720px){
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+  .stats div{min-width:0}
+  .stats b{font-size:clamp(22px,7vw,26px);white-space:nowrap}
+  .stats span{font-size:13px}
+  .path{margin-top:36px;gap:22px}
+  .path::before{left:35px}
+  .path li{grid-template-columns:72px 1fr;gap:0 16px}
+  .path .g{width:72px;height:72px;font-size:30px}
+  .path .g svg{width:32px;height:32px}
+  .path small{margin-top:2px}
+  .path h3{font-size:17px}
+  .path p{font-size:14.5px;margin-top:4px}
+  .journey .foot{margin-top:32px}
+}
 .journey .foot{margin-top:48px;font-size:15px;color:var(--ink-3)}
 
 /* 6 how */
@@ -161,7 +197,13 @@ body.clean .note{display:none}
 .clocks span{font-size:12px;color:var(--ink-4)}
 .card.wide{grid-column:span 2}
 @media (max-width:960px){.how .grid{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.how .grid{grid-template-columns:1fr}.card.wide{grid-column:auto}}
+@media (max-width:640px){
+  .how .grid{grid-template-columns:1fr;gap:12px;margin-top:28px}
+  .how .card{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:18px}
+  .how .card .ico{grid-row:span 2;margin:0}
+  .how .card p{margin-top:0;font-size:15px}
+  .how .card .clocks{grid-column:1/-1;margin-top:12px}
+}
 
 /* 7 teachers */
 .teachers{background:var(--wash)}
@@ -176,7 +218,10 @@ body.clean .note{display:none}
 .founder img{width:120px;height:120px;border-radius:50%;object-fit:cover}
 .founder p{font-size:15px;color:var(--ink-3);margin-top:6px}
 @media (max-width:960px){.tlist{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:640px){.tlist{grid-template-columns:repeat(2,1fr)}.founder{grid-template-columns:72px 1fr}.founder img{width:72px;height:72px}}
+@media (max-width:640px){.tlist{display:flex;gap:12px;margin:28px -20px 0;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tlist::-webkit-scrollbar{display:none}
+  .t{flex:0 0 62%;scroll-snap-align:start}
+  .swipe-hint{display:block!important}.t div{padding:12px 12px 14px}.t b{font-size:14.5px}.t span{font-size:12.5px}.founder{grid-template-columns:64px 1fr;gap:16px;padding:16px;align-items:start}.founder img{width:64px;height:64px}.founder p{font-size:14px}}
 
 /* 8 reviews */
 .revs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
@@ -184,7 +229,7 @@ body.clean .note{display:none}
 .rev p{font-size:16.5px;color:var(--ink-2)}
 .rev cite{display:block;margin-top:14px;font-style:normal;font-size:14px;color:var(--ink-4)}
 .rev cite b{color:var(--ink)}
-@media (max-width:720px){.revs{grid-template-columns:1fr}}
+@media (max-width:720px){.revs{grid-template-columns:1fr;gap:12px;margin-top:28px}.rev{padding:22px}.rev p{font-size:15.5px}}
 
 /* 9 trial steps */
 .steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
@@ -192,7 +237,7 @@ body.clean .note{display:none}
 .steps li::before{content:counter(s,bengali);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--royal);color:#fff;font-weight:800;margin-bottom:16px}
 .steps p{margin-top:6px;font-size:15.5px;color:var(--ink-3)}
 .assure{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 24px;font-weight:700;color:var(--ok);font-size:15.5px}
-@media (max-width:760px){.steps{grid-template-columns:1fr}}
+@media (max-width:760px){.steps{grid-template-columns:1fr;gap:12px;margin-top:28px}.steps li{display:grid;grid-template-columns:40px 1fr;gap:2px 14px;padding:18px}.steps li::before{grid-row:span 2;margin:0}.steps h3{font-size:17px}.steps p{margin-top:0;font-size:15px}.assure{flex-direction:column;gap:6px}}
 
 /* 10 fees */
 .fees{background:#fff;border-block:1px solid var(--line)}
@@ -210,7 +255,7 @@ body.clean .note{display:none}
 .plan .btn{width:100%;margin-top:22px}
 .plan .more{display:block;text-align:center;margin-top:14px;font-size:15px}
 .family{margin-top:20px;display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:var(--r);padding:16px 20px;font-size:15.5px;color:var(--ink-2)}
-@media (max-width:860px){.plans{grid-template-columns:1fr}}
+@media (max-width:860px){.plans{grid-template-columns:1fr;gap:14px;margin-top:28px}.plan{padding:22px}.price b{font-size:34px}.plan td{font-size:14px}.family{align-items:flex-start;padding:14px 16px;font-size:14.5px}}
 
 /* 11 finder */
 .finder .box{margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px}
@@ -244,7 +289,18 @@ form.f{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);pa
 .side li{display:flex;gap:10px;color:var(--ink-2)}
 .side li svg{flex:none;margin-top:6px;color:var(--ok)}
 .side .wa{margin-top:28px}
-@media (max-width:860px){.trial .wrap{grid-template-columns:1fr;gap:32px}.two{grid-template-columns:1fr}}
+@media (max-width:860px){.trial .wrap{grid-template-columns:1fr;gap:28px}.two{grid-template-columns:1fr;gap:0}}
+@media (max-width:720px){
+  form.f{padding:22px 18px}
+  .seg span{padding:0 10px;font-size:14.5px}
+  .side ul{margin-top:18px}
+  .side .wa .btn{width:100%}
+  .finder .box{padding:20px 18px}
+  .opts span{font-size:14.5px;padding:0 14px}
+  .faq summary{font-size:16px;padding:16px 0}
+  .close .actions{flex-direction:column;align-items:stretch}
+  .close h2{font-size:26px}
+}
 
 /* 13 faq */
 .faq details{border-bottom:1px solid var(--line)}
@@ -293,6 +349,7 @@ footer{padding:32px 0 120px;font-size:14px;color:var(--ink-4);text-align:center}
     <nav aria-label="প্রধান">
       <a class="on" href="#">ব্যক্তিগত কুরআন ক্লাস</a><a href="#">কোর্সসমূহ</a><a href="#">কোর্স ফি</a><a href="#">শিক্ষক-শিক্ষিকা</a><a href="#">মতামত</a><a href="#">আরও</a>
     </nav>
+    <div class="mob"><a class="btn btn-primary" href="#trial">ফ্রি ট্রায়াল</a><button class="menu" type="button" aria-label="মেনু খুলুন"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   </div>
 </header>
 
@@ -437,6 +494,7 @@ footer{padding:32px 0 120px;font-size:14px;color:var(--ink-4);text-align:center}
       <div class="t" data-reveal><img loading="lazy" src="https://nurulqalam.com/api/uploads/website/home/teachers/teacher-ayesha.webp" alt="হাফেজা ক্বারিয়া আয়েশা আক্তার"><div><b>হাফেজা ক্বারিয়া আয়েশা আক্তার</b><span>শিক্ষিকা · ৬ বছরের অভিজ্ঞতা, নূরানী ট্রেনিং প্রাপ্ত</span><em class="tag">পরিপূর্ণ পর্দায়</em></div></div>
       <div class="t" data-reveal><div style="aspect-ratio:4/5;background:var(--soft);display:grid;place-items:center;font:800 48px var(--serif);color:var(--royal)">আ</div><div><b>হাফেজ ক্বারী আবু সালেহ</b><span>প্রশিক্ষক · তিলাওয়াত ও তাজবিদ</span></div></div>
     </div>
+    <p class="swipe-hint" style="display:none;margin-top:10px;font-size:13.5px;color:var(--ink-4)">পাশে সরিয়ে সবাইকে দেখুন →</p>
     <div class="founder" data-reveal>
       <img loading="lazy" src="https://nurulqalam.com/api/uploads/website/teachers/photo/alomgir-hossain-barakati-principal-nurul-qalam-a-6a18900b.jpg" alt="আলমগীর হোসাইন বারাকাতী">
       <div><b>আলমগীর হোসাইন বারাকাতী</b> · প্রতিষ্ঠাতা পরিচালক
@@ -546,7 +604,7 @@ footer{padding:32px 0 120px;font-size:14px;color:var(--ink-4);text-align:center}
     </div>
     <form class="f" id="trialForm" novalidate>
       <div class="fld"><label>ট্রায়াল ক্লাসটি কার জন্য?</label>
-        <div class="opts seg"><label><input type="radio" name="for" checked><span>আমার সন্তানের জন্য</span></label><label><input type="radio" name="for"><span>আমার নিজের জন্য</span></label></div></div>
+        <div class="opts seg"><label><input type="radio" name="for" checked><span>আমার সন্তান</span></label><label><input type="radio" name="for"><span>আমি নিজে</span></label></div></div>
       <div class="two">
         <div class="fld"><label for="pn">আপনার নাম</label><input id="pn" autocomplete="name"></div>
         <div class="fld"><label for="sn">সন্তানের নাম</label><input id="sn"></div>
@@ -557,7 +615,7 @@ footer{padding:32px 0 120px;font-size:14px;color:var(--ink-4);text-align:center}
       </div>
       <div class="two">
         <div class="fld"><label for="ag">সন্তানের বয়স</label><input id="ag" inputmode="numeric"></div>
-        <div class="fld"><label for="cr">কোর্স</label><select id="cr"><option selected>কুরআন শিক্ষা (হরফ থেকে তিলাওয়াত)</option></select></div>
+        <div class="fld"><label for="cr">কোর্স</label><select id="cr"><option selected>কুরআন শিক্ষা</option></select></div>
       </div>
       <button class="btn btn-primary" type="submit">ট্রায়াল ক্লাসের অনুরোধ পাঠান</button>
       <p class="small">২৪ ঘণ্টার মধ্যে WhatsApp-এ যোগাযোগ করা হবে।</p>
